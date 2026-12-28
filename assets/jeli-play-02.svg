@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="1080" height="1350" role="img" aria-label="三個角色從四周湊近，中間留出播放符號">
+<rect fill="#F6F8FA" x="0" y="0" width="800" height="1000" rx="0"/>
+<g transform="translate(432 507) scale(1)">
+<g transform="rotate(-12 0 0)">
+<g transform="scale(1 -1)">
+<g transform="rotate(0 0 0)">
+<path d="M332.742 -1228.173C211.242 -1017.729 -34.994 -789.234 -162.494 -568.398C-289.994 -347.561 -215.019 -193.423 -34.8 -89.374Q-60 -103.923 -60 -74.825L-60 74.825C-60 291.923 -165 433.923 -420 433.923C-675 433.923 -987 325.923 -1230 325.923L-1840 -450Z" fill="#0035E8" stroke="#0035E8" stroke-width="1.2" stroke-linejoin="round"/>
+</g>
+<g transform="rotate(120 0 0)">
+<path d="M332.742 -1228.173C211.242 -1017.729 -33.53 -783.77 -161.03 -562.934C-288.53 -342.097 -211.554 -191.423 -34.8 -89.374Q-60 -103.923 -60 -74.825L-60 74.825C-60 282.923 -156 424.923 -411 424.923C-666 424.923 -987 325.923 -1230 325.923L-1840 -450Z" fill="#14181C" stroke="#14181C" stroke-width="1.2" stroke-linejoin="round"/>
+</g>
+<g transform="rotate(240 0 0)">
+<path d="M332.742 -1228.173C211.242 -1017.729 -38.288 -801.529 -165.788 -580.692C-293.288 -359.856 -222.813 -197.923 -34.8 -89.374Q-60 -103.923 -60 -74.825L-60 74.825C-60 278.923 -152 420.923 -407 420.923C-662 420.923 -987 325.923 -1230 325.923L-1840 -450Z" fill="#89F7FF" stroke="#89F7FF" stroke-width="1.2" stroke-linejoin="round"/>
+</g>
+</g>
+</g>
+</g>
+<g transform="rotate(-12 198 494)">
+<rect fill="#89F7FF" x="88.8" y="423.8" width="78" height="140.4" rx="39"/>
+<rect fill="#89F7FF" x="229.2" y="423.8" width="78" height="140.4" rx="39"/>
+</g>
+<g transform="rotate(15 528 296)">
+<rect fill="#14181C" x="452.4" y="247.4" width="54" height="97.2" rx="27"/>
+<rect fill="#14181C" x="549.6" y="247.4" width="54" height="97.2" rx="27"/>
+</g>
+<g transform="rotate(12 538 720)">
+<rect fill="#89F7FF" x="449.8" y="663.3" width="63" height="113.4" rx="31.5"/>
+<rect fill="#89F7FF" x="563.2" y="663.3" width="63" height="113.4" rx="31.5"/>
+</g>
+</svg>

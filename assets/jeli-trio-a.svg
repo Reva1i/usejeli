@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 375 330" role="img" aria-label="三個角色肩靠肩等著第一張歌單">
+  <g transform="rotate(15 257 151)">
+    <path fill="#89F7FF" d="M153 195V119C153 65 195 27 246 27H332V201C332 214 323 222 312 222H178Q153 222 153 195Z"/>
+    <g fill="#14181C">
+      <rect x="198" y="116" width="20" height="36" rx="10"/>
+      <rect x="234" y="116" width="20" height="36" rx="10"/>
+    </g>
+  </g>
+  <g transform="rotate(-12 96 233)">
+    <path fill="#0035E8" d="M-52 391V132H89C163 132 220 188 220 259V391Z"/>
+    <g fill="#89F7FF">
+      <rect x="99" y="198" width="29" height="51" rx="14.5"/>
+      <rect x="150" y="198" width="29" height="51" rx="14.5"/>
+    </g>
+  </g>
+  <g transform="rotate(12 306 284)">
+    <path fill="#14181C" d="M170 380V314A110 110 0 0 1 390 314V380Z"/>
+    <g fill="#89F7FF">
+      <rect x="233" y="246" width="18" height="32" rx="9"/>
+      <rect x="266" y="246" width="18" height="32" rx="9"/>
+    </g>
+  </g>
+</svg>

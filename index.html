@@ -1,0 +1,5181 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Jeli — Music you can’t keep to yourself.</title>
+  <meta name="description" content="Start with a song you love. Jeli’s AI picks five more to match your taste." />
+  <link rel="canonical" href="https://usejeli.com/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Jeli" />
+  <meta property="og:title" content="Jeli — Music you can’t keep to yourself." />
+  <meta property="og:description" content="Start with a song you love. Jeli’s AI picks five more to match your taste." />
+  <meta property="og:url" content="https://usejeli.com/" />
+  <meta property="og:image" content="https://usejeli.com/assets/og.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Jeli — Music you can’t keep to yourself." />
+  <meta name="twitter:description" content="Start with a song you love. Jeli’s AI picks five more to match your taste." />
+  <meta name="twitter:image" content="https://usejeli.com/assets/og.png" />
+  <meta name="theme-color" content="#F4F7FB" />
+  <link rel="icon" type="image/svg+xml" href="assets/jeli-symbol.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Chiron+GoRound+TC:wght@700&family=Inter:wght@400;500;600&family=Outfit:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    /* ==========================================================================
+       JELI BRAND & DESIGN SYSTEM
+       Bold Typographic Identity · Bold Grotesk Illustration · Contemporary Mascot
+       Palette: Light Gallery OKLCH 255° + Dual-Blue + Cue Acid Lime (#DCFF32)
+       Strictly ZERO RED anywhere. Acid Lime NEVER applied to Logo or App Icon.
+       ========================================================================== */
+    :root {
+      --canvas: #F4F7FB;
+      --canvas: oklch(0.976 0.006 255);
+      --surface: #FFFFFF;
+      --well: #E8EEF7;
+      --well: oklch(0.935 0.010 255);
+      --well-strong: #DCE5F3;
+      --well-strong: oklch(0.905 0.014 255);
+
+      --blue: #0035E8;
+      --blue-deep: #0026B3;
+      --cyan: #89F7FF;
+      --lime: #DCFF32;         /* Official Cue Acid Lime: Taste Social Spark */
+      --lime-ink: #0B0D12;
+      --ink: #0D1529;
+      --vinyl: #14181C;
+      --ink-muted: #45526B;
+      --ink-soft: #606D87;
+
+      --line: rgba(13, 21, 41, 0.09);
+      --line-strong: rgba(13, 21, 41, 0.16);
+      --line-on-dark: rgba(137, 247, 255, 0.15);
+
+      --shadow-sleeve:
+        0 18px 40px -18px rgba(0, 53, 232, 0.24),
+        0 6px 16px -8px rgba(13, 21, 41, 0.16);
+      --shadow-card:
+        0 1px 2px rgba(13, 21, 41, 0.05),
+        0 28px 64px -36px rgba(0, 38, 179, 0.28);
+
+      /* 2-family typography + 3 body sizes */
+      --font-display: "Outfit", "Chiron GoRound TC", -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", sans-serif;
+
+      --text-section: clamp(2.1rem, 3.8vw, 3.25rem);
+      --text-body: 1.0625rem;   /* 17px */
+      --text-meta: 0.875rem;    /* 14px */
+
+      /* Canonical Emil / Apple Curves */
+      --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+      --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+      --ease-spring: cubic-bezier(0.22, 1.28, 0.36, 1);
+
+      --container: min(1240px, 100% - 48px);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      -webkit-text-size-adjust: 100%;
+      scroll-behavior: smooth;
+      background: var(--canvas);
+      color-scheme: light;
+    }
+
+    /* ==========================================================================
+       JELI OLED DARK MODE (TOGGLEABLE — DEFAULT LIGHT GALLERY)
+       Strictly ZERO RED · Official 08R Cyan Logo · #0A0B0E Obsidian Canvas
+       ========================================================================== */
+    html[data-theme="dark"] {
+      color-scheme: dark;
+      --canvas: #0A0B0E;
+      --surface: #13161E;
+      --well: #1A1F2B;
+      --well-strong: #242B3B;
+      --ink: #F4F7FB;
+      --ink-muted: #9BA6B9;
+      --ink-soft: #758096;
+      --line: rgba(255, 255, 255, 0.09);
+      --line-strong: rgba(255, 255, 255, 0.17);
+      --shadow-sleeve:
+        0 20px 44px -18px rgba(0, 0, 0, 0.72),
+        0 0 0 1px rgba(255, 255, 255, 0.08);
+      --shadow-card:
+        0 1px 0 rgba(255, 255, 255, 0.06),
+        0 32px 72px -34px rgba(0, 0, 0, 0.76);
+    }
+
+    body {
+      margin: 0;
+      min-height: 100svh;
+      background: var(--canvas);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: var(--text-body);
+      line-height: 1.56;
+      letter-spacing: -0.004em;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      overflow-x: clip;
+      transition: background-color 600ms cubic-bezier(0.22, 1, 0.36, 1), color 320ms ease;
+    }
+
+    img, svg {
+      display: block;
+      max-width: 100%;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      touch-action: manipulation;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    input {
+      font-family: inherit;
+      font-size: 16px;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--blue);
+      outline-offset: 3px;
+      border-radius: 6px;
+    }
+
+    .wrap {
+      width: var(--container);
+      margin-inline: auto;
+    }
+
+    .tnum {
+      font-variant-numeric: tabular-nums;
+      font-feature-settings: "tnum" 1;
+    }
+
+    /* ==========================================================================
+       SCROLL-DRIVEN REVEAL CHOREOGRAPHY
+       ========================================================================== */
+    .reveal {
+      transition: transform 560ms var(--ease-out), opacity 460ms ease;
+    }
+
+    .js-ready .reveal:not(.is-in) {
+      opacity: 0;
+    }
+
+    .js-ready .reveal[data-reveal="up"]:not(.is-in) {
+      transform: translateY(34px);
+    }
+
+    .js-ready .reveal[data-reveal="left"]:not(.is-in) {
+      transform: translateX(-34px);
+    }
+
+    .js-ready .reveal[data-reveal="right"]:not(.is-in) {
+      transform: translateX(34px);
+    }
+
+    .js-ready .reveal[data-reveal="scale"]:not(.is-in) {
+      transform: scale(0.94) translateY(18px);
+    }
+
+    .reveal.is-in {
+      opacity: 1;
+      transform: none;
+    }
+
+    /* ==========================================================================
+       HEADER — MINIMAL TRANSLUCENT BAR (MINI LOGO REVEALS AFTER HERO LOGO)
+       ========================================================================== */
+    .site-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 70;
+      background: rgba(244, 247, 251, 0);
+      transition: background-color 220ms ease, box-shadow 220ms ease;
+    }
+
+    .site-header.is-scrolled {
+      background: rgba(244, 247, 251, 0.84);
+      -webkit-backdrop-filter: blur(20px) saturate(165%);
+      backdrop-filter: blur(20px) saturate(165%);
+      box-shadow: 0 1px 0 var(--line);
+    }
+
+    html[data-theme="dark"] .site-header.is-scrolled {
+      background: rgba(10, 11, 14, 0.84);
+    }
+
+    /* ==========================================================================
+       DAY / NIGHT DOT-MATRIX PARTICLE SWITCH (Petite Circular Pill + Stardust)
+       ========================================================================== */
+    .dn-switch {
+      position: relative;
+      width: 48px;
+      height: 24px;
+      padding: 2px;
+      margin-left: 6px;
+      border: 0;
+      border-radius: 999px;
+      background: #FFFFFF;
+      box-shadow:
+        0 4px 12px -4px rgba(13, 21, 41, 0.16),
+        inset 0 0 0 1px rgba(13, 21, 41, 0.10);
+      display: inline-flex;
+      align-items: center;
+      flex-shrink: 0;
+      cursor: pointer;
+      overflow: visible;
+      transition:
+        background-color 600ms cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 600ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    html[data-theme="dark"] .dn-switch {
+      background: #0A0B0E;
+      box-shadow:
+        inset 0 1px 3px rgba(0, 0, 0, 0.72),
+        0 0 0 1px rgba(255, 255, 255, 0.13);
+    }
+
+    .dn-switch:focus-visible {
+      outline: 2px solid var(--blue);
+      outline-offset: 4px;
+      border-radius: 999px;
+    }
+
+    html[data-theme="dark"] .dn-switch:focus-visible {
+      outline-color: var(--cyan);
+    }
+
+    /* Petite circular thumb: 20x20px, travels 24px */
+    .dn-thumb {
+      position: relative;
+      width: 20px;
+      height: 20px;
+      border-radius: 999px;
+      transform: translateX(24px) scale(1);
+      background: linear-gradient(180deg, #FFFFFF 0%, #F1FFD0 100%);
+      box-shadow:
+        5px 1px 12px -1px rgba(220, 255, 50, 0.78),
+        2px 0 8px -1px rgba(137, 247, 255, 0.45),
+        0 1px 4px rgba(13, 21, 41, 0.14),
+        inset 0 1px 0 rgba(255, 255, 255, 0.96);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: visible;
+      will-change: transform, box-shadow;
+      transition:
+        transform 500ms cubic-bezier(0.22, 1, 0.36, 1),
+        background 560ms ease,
+        box-shadow 560ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    html[data-theme="dark"] .dn-thumb {
+      transform: translateX(0px) scale(1);
+      background: linear-gradient(180deg, #272D3F 0%, #151924 100%);
+      box-shadow:
+        -5px 4px 14px -1px rgba(0, 53, 232, 0.88),
+        -2px 2px 8px -1px rgba(137, 247, 255, 0.50),
+        inset 0 1px 0 rgba(255, 255, 255, 0.16);
+    }
+
+    .dn-switch.is-pressing .dn-thumb {
+      transform: translateX(24px) scale(0.92);
+      transition: transform 80ms ease-out;
+    }
+
+    html[data-theme="dark"] .dn-switch.is-pressing .dn-thumb {
+      transform: translateX(0px) scale(0.92);
+      transition: transform 80ms ease-out;
+    }
+
+    .dn-switch.is-settling .dn-thumb {
+      transition:
+        transform 220ms cubic-bezier(0.34, 1.56, 0.64, 1),
+        box-shadow 260ms ease-out;
+      box-shadow:
+        6px 1px 16px 1px rgba(220, 255, 50, 0.95),
+        3px 0 12px 0 rgba(137, 247, 255, 0.6),
+        0 1px 4px rgba(13, 21, 41, 0.14);
+    }
+
+    html[data-theme="dark"] .dn-switch.is-settling .dn-thumb {
+      box-shadow:
+        -6px 4px 18px 1px rgba(0, 53, 232, 1),
+        -3px 3px 12px 0 rgba(137, 247, 255, 0.72),
+        inset 0 1px 0 rgba(255, 255, 255, 0.18);
+    }
+
+    .dn-canvas {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 44px;
+      height: 44px;
+      margin-left: -22px;
+      margin-top: -22px;
+      pointer-events: none;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .dn-thumb {
+        transition: transform 150ms ease, opacity 150ms ease, background 150ms ease, box-shadow 150ms ease !important;
+      }
+    }
+
+    html[data-theme="dark"] .nav-link-beta {
+      color: var(--cyan);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      html[data-theme="dark"] .nav-link:hover {
+        background: rgba(255, 255, 255, 0.08);
+        color: #FFFFFF;
+      }
+      html[data-theme="dark"] .nav-link-beta:hover {
+        background: rgba(137, 247, 255, 0.12);
+        color: var(--cyan);
+      }
+    }
+
+    .nav-bar {
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .nav-brand {
+      display: inline-flex;
+      align-items: center;
+      opacity: 0;
+      transform: translateY(-6px);
+      pointer-events: none;
+      transition: opacity 220ms ease, transform 240ms var(--ease-out);
+    }
+
+    .site-header.is-scrolled .nav-brand {
+      opacity: 1;
+      transform: none;
+      pointer-events: auto;
+    }
+
+    .nav-brand img {
+      height: 26px;
+      width: auto;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      margin-left: auto;
+    }
+
+    .nav-link {
+      font-size: var(--text-meta);
+      font-weight: 500;
+      color: var(--ink-muted);
+      padding: 10px 14px;
+      border-radius: 999px;
+      white-space: nowrap;
+      transition: background-color 150ms ease, color 150ms ease, transform 130ms var(--ease-out);
+    }
+
+    .nav-link:active {
+      transform: scale(0.97);
+    }
+
+    .nav-link-beta {
+      color: var(--blue);
+      font-weight: 600;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .nav-link:hover {
+        background: rgba(13, 21, 41, 0.055);
+        color: var(--ink);
+      }
+      .nav-link-beta:hover {
+        background: rgba(0, 53, 232, 0.09);
+      }
+    }
+
+    /* ==========================================================================
+       ACT I: FULL-IMPACT OFFICIAL JELI LOGO HERO + ORBITING REAL ALBUM SLEEVES
+       ========================================================================== */
+    .hero {
+      position: relative;
+      min-height: 92svh;
+      padding: 96px 0 72px;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      background: linear-gradient(
+        180deg,
+        var(--canvas) 0%,
+        #ECF6FF 62%,
+        #D6F8FF 100%
+      );
+      transition: background 260ms ease;
+    }
+
+    html[data-theme="dark"] .hero {
+      background: linear-gradient(
+        180deg,
+        #0A0B0E 0%,
+        #0B0E17 65%,
+        #0D1838 100%
+      );
+    }
+
+    /* Ambient floating real album covers on outer perimeter (move smoothly on scroll!) */
+    .hero-orbit {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .orbit-sleeve {
+      position: absolute;
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: var(--shadow-sleeve);
+      background: var(--surface);
+      will-change: transform;
+      pointer-events: auto;
+      cursor: pointer;
+      transition: box-shadow 220ms ease;
+    }
+
+    .orbit-sleeve-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: inherit;
+      overflow: hidden;
+      transition: transform 240ms var(--ease-spring);
+    }
+
+    .orbit-sleeve img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 320ms var(--ease-out);
+    }
+
+    .orbit-tag {
+      position: absolute;
+      left: 8px;
+      right: 8px;
+      bottom: 8px;
+      padding: 8px 10px;
+      border-radius: 13px;
+      background: rgba(13, 21, 41, 0.84);
+      -webkit-backdrop-filter: blur(12px);
+      backdrop-filter: blur(12px);
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      opacity: 0;
+      transform: translateY(8px);
+      pointer-events: none;
+      transition: opacity 180ms ease, transform 220ms var(--ease-out);
+    }
+
+    .orbit-tag-title {
+      font-family: var(--font-display);
+      font-size: 0.8125rem;
+      font-weight: 700;
+      line-height: 1.15;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .orbit-tag-sub {
+      font-size: 0.75rem;
+      color: rgba(255, 255, 255, 0.72);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .orbit-tag-cue {
+      width: 24px;
+      height: 24px;
+      border-radius: 999px;
+      background: var(--lime);
+      color: var(--lime-ink);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .orbit-sleeve:hover {
+        z-index: 6;
+        box-shadow: 0 28px 56px -18px rgba(0, 53, 232, 0.34), 0 10px 24px -10px rgba(13, 21, 41, 0.22);
+      }
+      .orbit-sleeve:hover .orbit-sleeve-inner {
+        transform: scale(1.06) translateY(-6px);
+      }
+      .orbit-sleeve:hover img {
+        transform: scale(1.04);
+      }
+      .orbit-sleeve:hover .orbit-tag {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .orbit-1 {
+      width: clamp(138px, 14vw, 192px);
+      aspect-ratio: 1;
+      left: 4%;
+      top: 13%;
+    }
+
+    .orbit-2 {
+      width: clamp(132px, 13.5vw, 182px);
+      aspect-ratio: 1;
+      right: 4.5%;
+      top: 12%;
+    }
+
+    .orbit-3 {
+      width: clamp(142px, 14.5vw, 198px);
+      aspect-ratio: 1;
+      left: 5.5%;
+      bottom: 11%;
+    }
+
+    .orbit-4 {
+      width: clamp(134px, 13.8vw, 186px);
+      aspect-ratio: 1;
+      right: 5.5%;
+      bottom: 12%;
+    }
+
+    /* Bold Grotesk peeking cyan arc at very bottom-right edge of hero */
+    .hero-mascot-corner {
+      position: absolute;
+      right: -18px;
+      bottom: -24px;
+      width: clamp(150px, 18vw, 240px);
+      pointer-events: none;
+      opacity: 0.96;
+      will-change: transform;
+    }
+
+    .hero-core {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 28px;
+      width: 100%;
+      will-change: transform, opacity;
+    }
+
+    /* MONUMENTAL OFFICIAL JELI LOGO (UNMODIFIED #0035E8 SVG) */
+    .hero-logo-stage {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px 0;
+    }
+
+    .hero-logo-img {
+      width: clamp(230px, 34vw, 450px);
+      height: auto;
+    }
+
+    .hero-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: clamp(2.55rem, 5.4vw, 4.65rem);
+      font-weight: 700;
+      line-height: 0.98;
+      letter-spacing: -0.042em;
+      color: var(--ink);
+      max-width: 15ch;
+      text-wrap: balance;
+    }
+
+    .hero-copy {
+      margin: -6px 0 0;
+      font-size: var(--text-body);
+      line-height: 1.54;
+      color: var(--ink-muted);
+      max-width: 42ch;
+    }
+
+    .primary-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      height: 52px;
+      padding: 0 28px;
+      border-radius: 999px;
+      border: 0;
+      background: var(--blue);
+      color: #FFFFFF;
+      font-size: var(--text-meta);
+      font-weight: 600;
+      white-space: nowrap;
+      box-shadow: 0 14px 32px -14px rgba(0, 53, 232, 0.85);
+      transition: background-color 150ms ease, transform 140ms var(--ease-out), box-shadow 180ms ease;
+    }
+
+    .primary-cta:active {
+      transform: scale(0.97);
+      background: var(--blue-deep);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .primary-cta:hover {
+        background: #002CCB;
+        box-shadow: 0 18px 36px -14px rgba(0, 53, 232, 0.92);
+      }
+    }
+
+    /* ==========================================================================
+       ACT II: ELECTRIC BLUE (#0035E8 · 08R) — VISUAL 1 BIG ALBUM → 5 PICKS
+       ========================================================================== */
+    .band-blue {
+      background: var(--blue);
+      color: #FFFFFF;
+      padding: 96px 0 104px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .discover-top {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 28px;
+      flex-wrap: wrap;
+      margin-bottom: 36px;
+    }
+
+    .section-h2 {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: var(--text-section);
+      font-weight: 700;
+      line-height: 1.02;
+      letter-spacing: -0.038em;
+      color: var(--ink);
+      text-wrap: balance;
+    }
+
+    .band-blue .section-h2 {
+      color: #FFFFFF;
+    }
+
+    .prose {
+      margin: 14px 0 0;
+      font-size: var(--text-body);
+      line-height: 1.5;
+      color: var(--ink-muted);
+      max-width: 38ch;
+    }
+
+    /* Visual 3-signal strip (replaces wall of words!) */
+    .ai-signals {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .ai-signal {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: var(--text-meta);
+      color: rgba(255, 255, 255, 0.92);
+      font-weight: 500;
+    }
+
+    .ai-signal-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: rgba(13, 21, 41, 0.24);
+      color: var(--cyan);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .ai-signal-icon.is-lime {
+      background: var(--lime);
+      color: var(--lime-ink);
+    }
+
+    /* MAIN VISUAL WORKBENCH: BIG SEED ALBUM LEFT → 5 CURATED PICKS RIGHT */
+    .discover-stage {
+      background: var(--surface);
+      color: var(--ink);
+      border-radius: 32px;
+      padding: 28px;
+      box-shadow: var(--shadow-card);
+      display: grid;
+      grid-template-columns: minmax(290px, 4.4fr) 36px minmax(0, 7.6fr);
+      gap: 20px;
+      align-items: center;
+      transition: background-color 600ms cubic-bezier(0.22, 1, 0.36, 1), color 320ms ease;
+    }
+
+    html[data-theme="dark"] .discover-stage {
+      box-shadow: 0 28px 68px -28px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(255, 255, 255, 0.08);
+    }
+
+    html[data-theme="dark"] .seed-seg-thumb {
+      background: #273044;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+
+    html[data-theme="dark"] .seed-seg-btn[aria-selected="true"] {
+      color: var(--cyan);
+    }
+
+    html[data-theme="dark"] .console-kept,
+    html[data-theme="dark"] .pl-via,
+    html[data-theme="dark"] .pl-export-status.is-confirmed,
+    html[data-theme="dark"] .feature-tab[aria-selected="true"] .feature-tab-state,
+    html[data-theme="dark"] .zine-time {
+      color: var(--cyan);
+    }
+
+    html[data-theme="dark"] .flow-arrow {
+      background: var(--cyan);
+      color: #0A0B0E;
+    }
+
+    /* Acid Lime micro-spark burst on Keep / Steal */
+    .spark-burst-dot {
+      position: fixed;
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--lime);
+      pointer-events: none;
+      z-index: 120;
+      will-change: transform, opacity;
+    }
+
+    .seed-column {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      min-width: 0;
+    }
+
+    /* HUGE INTERACTIVE SEED ALBUM SLEEVE WITH PEEKING VINYL ON HOVER */
+    .seed-hero-wrap {
+      position: relative;
+      width: 100%;
+      max-width: 340px;
+      margin-inline: auto;
+      aspect-ratio: 1 / 1;
+      cursor: pointer;
+    }
+
+    .seed-vinyl {
+      position: absolute;
+      inset: 5%;
+      border-radius: 999px;
+      background:
+        radial-gradient(circle at 50% 50%, var(--cyan) 0 11%, var(--blue) 11% 24%, #14181C 24% 39%, #202731 40%, #14181C 42% 58%, #202731 59%, #14181C 61% 100%);
+      box-shadow: 0 18px 34px -16px rgba(13, 21, 41, 0.55);
+      transform: translateX(0px) rotate(0deg);
+      transition: transform 340ms var(--ease-spring);
+      pointer-events: none;
+    }
+
+    .seed-hero-art {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      height: 100%;
+      border-radius: 22px;
+      object-fit: cover;
+      box-shadow: 0 24px 48px -22px rgba(0, 53, 232, 0.42), 0 8px 18px -10px rgba(13, 21, 41, 0.24);
+      transition: transform 260ms var(--ease-out);
+    }
+
+    .seed-hero-overlay {
+      position: absolute;
+      left: 14px;
+      right: 14px;
+      bottom: 14px;
+      z-index: 2;
+      padding: 11px 14px;
+      border-radius: 15px;
+      background: rgba(13, 21, 41, 0.82);
+      -webkit-backdrop-filter: blur(14px);
+      backdrop-filter: blur(14px);
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      transition: transform 220ms var(--ease-out);
+    }
+
+    .seed-hero-song {
+      font-family: var(--font-display);
+      font-size: var(--text-body);
+      font-weight: 700;
+      line-height: 1.15;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .seed-hero-artist {
+      font-size: var(--text-meta);
+      color: rgba(255, 255, 255, 0.72);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .seed-hero-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      background: var(--lime);
+      flex-shrink: 0;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .seed-hero-wrap:hover .seed-vinyl {
+        transform: translateX(34px) rotate(28deg);
+      }
+      .seed-hero-wrap:hover .seed-hero-art {
+        transform: translateX(-8px) rotate(-1.5deg);
+      }
+      .seed-hero-wrap:hover .seed-hero-overlay {
+        transform: translateX(-8px) translateY(-2px);
+      }
+    }
+
+    .seed-controls {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .seed-seg {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      padding: 4px;
+      border-radius: 14px;
+      background: var(--well);
+    }
+
+    .seed-seg-thumb {
+      position: absolute;
+      top: 4px;
+      bottom: 4px;
+      left: 4px;
+      width: calc((100% - 8px) / 3);
+      border-radius: 10px;
+      background: var(--surface);
+      box-shadow: 0 3px 10px rgba(0, 53, 232, 0.12), 0 1px 2px rgba(13, 21, 41, 0.06);
+      transform: translateX(0%);
+      transition: transform 240ms var(--ease-out);
+      pointer-events: none;
+    }
+
+    .seed-seg-btn {
+      position: relative;
+      z-index: 1;
+      border: 0;
+      background: transparent;
+      min-height: 40px;
+      padding: 6px 6px;
+      border-radius: 10px;
+      font-size: var(--text-meta);
+      font-weight: 500;
+      color: var(--ink-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      transition: color 150ms ease, transform 120ms var(--ease-out);
+    }
+
+    .seed-seg-btn[aria-selected="true"] {
+      color: var(--blue);
+      font-weight: 600;
+    }
+
+    .seed-seg-btn:active {
+      transform: scale(0.96);
+    }
+
+    /* Compact Dig Deeper toggle right under seed */
+    .niche-row {
+      padding: 10px 14px;
+      border-radius: 14px;
+      background: var(--canvas);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .niche-title {
+      font-family: var(--font-display);
+      font-size: var(--text-meta);
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .ios-switch {
+      position: relative;
+      width: 48px;
+      height: 28px;
+      border-radius: 999px;
+      border: 0;
+      background: var(--well-strong);
+      padding: 3px;
+      flex-shrink: 0;
+      transition: background-color 180ms var(--ease-out);
+    }
+
+    .ios-switch[aria-checked="true"] {
+      background: var(--lime);
+    }
+
+    .ios-switch-knob {
+      display: block;
+      width: 22px;
+      height: 22px;
+      border-radius: 999px;
+      background: #FFFFFF;
+      box-shadow: 0 2px 6px rgba(13, 21, 41, 0.22);
+      transform: translateX(0px);
+      transition: transform 220ms var(--ease-out), background-color 180ms ease;
+    }
+
+    .ios-switch[aria-checked="true"] .ios-switch-knob {
+      transform: translateX(20px);
+      background: var(--lime-ink);
+    }
+
+    /* Visual Center Flow Arrow (1 Seed -> 5 Picks) */
+    .flow-bridge {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .flow-arrow {
+      width: 36px;
+      height: 36px;
+      border-radius: 999px;
+      background: var(--blue);
+      color: var(--cyan);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 220ms var(--ease-spring);
+    }
+
+    .flow-arrow.is-pulsing {
+      transform: scale(1.16);
+    }
+
+    /* Right Picks Column */
+    .picks-column {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .picks-top {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      padding-inline: 8px;
+    }
+
+    .picks-label {
+      font-family: var(--font-display);
+      font-size: var(--text-meta);
+      font-weight: 700;
+      color: var(--ink-muted);
+    }
+
+    .console-kept {
+      font-size: var(--text-meta);
+      font-weight: 600;
+      color: var(--blue);
+      white-space: nowrap;
+    }
+
+    /* Peeking Character B floating playfully at bottom-right of blue band */
+    .blue-peek-b {
+      position: absolute;
+      right: -12px;
+      bottom: -20px;
+      width: 170px;
+      pointer-events: none;
+      will-change: transform;
+      transition: transform 260ms var(--ease-spring);
+    }
+
+    .blue-peek-b.is-happy {
+      transform: translateY(-14px) scale(1.06) !important;
+    }
+
+    .mascot-eyes {
+      transform-box: fill-box;
+      transform-origin: center;
+      transition: transform 110ms var(--ease-out);
+    }
+
+    .mascot-eyes.is-blinking {
+      transform: scaleY(0.14) !important;
+    }
+
+    .track-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .track-wrap {
+      position: relative;
+      overflow: hidden;
+      border-radius: 14px;
+    }
+
+    .track-swipe-bg {
+      position: absolute;
+      inset: 2px 0;
+      border-radius: 14px;
+      background: var(--vinyl);
+      color: var(--cyan);
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      padding-right: 20px;
+      font-size: var(--text-meta);
+      font-weight: 600;
+      pointer-events: none;
+    }
+
+    .track-row {
+      position: relative;
+      z-index: 1;
+      background: var(--surface);
+      display: grid;
+      grid-template-columns: 20px 64px minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 15px;
+      padding: 10px 10px;
+      border-radius: 16px;
+      border-bottom: 1px solid var(--line);
+      touch-action: pan-y;
+      transition: background-color 150ms ease, transform 220ms var(--ease-out), opacity 200ms var(--ease-out);
+    }
+
+    .track-wrap:last-child .track-row {
+      border-bottom-color: transparent;
+    }
+
+    .track-row.is-entering {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+
+    .track-row.is-dragging {
+      transition: none;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .track-row:hover {
+        background: var(--canvas);
+      }
+    }
+
+    .track-num {
+      font-size: var(--text-meta);
+      font-weight: 600;
+      color: var(--ink-soft);
+      text-align: center;
+    }
+
+    .track-art-wrap {
+      position: relative;
+      width: 64px;
+      height: 64px;
+      border-radius: 13px;
+      overflow: hidden;
+      border: 0;
+      padding: 0;
+      background: var(--well);
+      flex-shrink: 0;
+      box-shadow: 0 8px 18px -10px rgba(13, 21, 41, 0.38);
+      transition: transform 220ms var(--ease-spring), box-shadow 200ms ease;
+    }
+
+    .track-art-wrap:active {
+      transform: scale(0.95);
+    }
+
+    .track-art {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .track-art-hover {
+      position: absolute;
+      inset: 0;
+      background: rgba(13, 21, 41, 0.54);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: opacity 160ms ease;
+    }
+
+    .track-art-pill {
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: var(--lime);
+      color: var(--lime-ink);
+      font-family: var(--font-display);
+      font-size: 0.75rem;
+      font-weight: 700;
+      transform: translateY(4px) scale(0.94);
+      transition: transform 180ms var(--ease-out);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .track-row:hover .track-art-wrap {
+        transform: scale(1.07);
+        box-shadow: 0 14px 26px -12px rgba(0, 53, 232, 0.34);
+      }
+      .track-row:hover .track-art-hover {
+        opacity: 1;
+      }
+      .track-row:hover .track-art-pill {
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .track-info {
+      min-width: 0;
+    }
+
+    .track-name {
+      font-size: var(--text-body);
+      font-weight: 500;
+      color: var(--ink);
+      line-height: 1.24;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .track-artist {
+      font-size: var(--text-meta);
+      color: var(--ink-muted);
+      line-height: 1.32;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-top: 2px;
+    }
+
+    .track-btns {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    /* Keep button flips to official Cue Acid Lime (#DCFF32 + #0B0D12)! */
+    .icon-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 999px;
+      border: 0;
+      background: transparent;
+      color: var(--ink-muted);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 140ms ease, color 140ms ease, transform 140ms var(--ease-spring);
+    }
+
+    .icon-btn:active {
+      transform: scale(0.90);
+    }
+
+    .icon-btn.is-kept {
+      background: var(--lime);
+      color: var(--lime-ink);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .icon-btn:not(.is-kept):hover {
+        background: var(--well);
+        color: var(--ink);
+      }
+    }
+
+    .undo-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: var(--vinyl);
+      color: #FFFFFF;
+      font-size: var(--text-meta);
+    }
+
+    .undo-btn {
+      border: 0;
+      background: transparent;
+      color: var(--lime);
+      font-size: var(--text-meta);
+      font-weight: 600;
+      padding: 4px 8px;
+    }
+
+    /* ==========================================================================
+       ACT III: PURE WHITE WALL — LIVING PLAYLIST + REAL 2×2 COLLAGE & COVERS
+       ========================================================================== */
+    .band-taste {
+      background: var(--surface);
+      padding: 112px 0;
+      transition: background-color 240ms ease;
+    }
+
+    html[data-theme="dark"] .band-taste {
+      background: #0D1017;
+    }
+
+    html[data-theme="dark"] .playlist-card {
+      background: #141924;
+      box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.07);
+    }
+
+    html[data-theme="dark"] .cover-opt[aria-pressed="true"] .cover-thumb {
+      box-shadow: 0 0 0 2.5px var(--cyan), 0 14px 28px -18px rgba(0, 0, 0, 0.7);
+    }
+
+    html[data-theme="dark"] .stream-btn {
+      background: #1E2534;
+      color: #F4F7FB;
+    }
+
+    html[data-theme="dark"] .stream-btn .am-note {
+      fill: #1E2534;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      html[data-theme="dark"] .stream-btn:hover {
+        background: var(--cyan);
+        color: #0A0B0E;
+      }
+      html[data-theme="dark"] .stream-btn:hover .am-note {
+        fill: var(--cyan);
+      }
+    }
+
+    .taste-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 5.5fr) minmax(0, 6.5fr);
+      gap: clamp(32px, 5vw, 72px);
+      align-items: start;
+    }
+
+    .cover-studio {
+      margin-top: 32px;
+    }
+
+    .studio-label {
+      font-size: var(--text-meta);
+      font-weight: 500;
+      color: var(--ink-soft);
+      margin-bottom: 12px;
+    }
+
+    .cover-picker {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .cover-opt {
+      appearance: none;
+      border: 0;
+      padding: 0;
+      background: transparent;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      transition: transform 150ms var(--ease-out);
+    }
+
+    .cover-opt:active {
+      transform: scale(0.95);
+    }
+
+    .cover-thumb {
+      aspect-ratio: 1 / 1;
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--well);
+      transition: transform 200ms var(--ease-out), box-shadow 200ms ease;
+    }
+
+    .cover-opt[aria-pressed="true"] .cover-thumb {
+      box-shadow: 0 0 0 2.5px var(--blue), 0 14px 28px -18px rgba(0, 53, 232, 0.55);
+      transform: translateY(-3px);
+    }
+
+    .collage-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: 1fr 1fr;
+      width: 100%;
+      height: 100%;
+    }
+
+    .collage-grid img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .cover-thumb-halo {
+      background: var(--cyan);
+      padding: 22%;
+    }
+
+    .cover-thumb-reverse {
+      background: var(--blue);
+      padding: 22%;
+    }
+
+    .cover-thumb-trio {
+      background: #F6F8FA;
+      border: 1px solid var(--line);
+    }
+
+    .cover-thumb-trio img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .cover-opt-name {
+      font-size: var(--text-meta);
+      font-weight: 500;
+      color: var(--ink-muted);
+    }
+
+    .cover-opt[aria-pressed="true"] .cover-opt-name {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .rename-block {
+      margin-top: 26px;
+    }
+
+    .rename-input {
+      width: 100%;
+      max-width: 340px;
+      border: 0;
+      border-bottom: 1.5px solid var(--line-strong);
+      background: transparent;
+      padding: 10px 0;
+      font-family: var(--font-display);
+      font-size: 1.125rem;
+      font-weight: 600;
+      color: var(--ink);
+      border-radius: 0;
+      transition: border-color 160ms ease;
+    }
+
+    .rename-input:focus {
+      outline: none;
+      border-bottom-color: var(--blue);
+    }
+
+    /* LIVE PLAYLIST CARD WITH REAL COVERS */
+    .playlist-card {
+      background: var(--canvas);
+      border-radius: 28px;
+      padding: 28px 30px;
+    }
+
+    .pl-header {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    /* Interactive Sleeve + Peeking Vinyl Record on Hover */
+    .pl-sleeve-stage {
+      position: relative;
+      width: 132px;
+      height: 132px;
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .pl-vinyl-disc {
+      position: absolute;
+      top: 6px;
+      left: 6px;
+      width: 120px;
+      height: 120px;
+      border-radius: 999px;
+      background:
+        radial-gradient(circle at 50% 50%, var(--cyan) 0 10px, var(--blue) 10px 24px, #14181C 24px 38px, #1F2630 39px, #14181C 41px 52px, #202833 53px, #14181C 55px 100%);
+      box-shadow: 0 12px 24px -12px rgba(13, 21, 41, 0.55);
+      transform: translateX(0px) rotate(0deg);
+      transition: transform 320ms var(--ease-spring);
+      pointer-events: none;
+    }
+
+    .pl-cover-box {
+      position: relative;
+      z-index: 1;
+      width: 132px;
+      height: 132px;
+      padding: 0;
+      border-radius: 22px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 20px 40px -20px rgba(0, 53, 232, 0.45);
+      transition: transform 240ms var(--ease-out);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .pl-sleeve-stage:hover .pl-vinyl-disc {
+        transform: translateX(28px) rotate(32deg);
+      }
+      .pl-sleeve-stage:hover .pl-cover-box {
+        transform: translateX(-6px) rotate(-1.5deg);
+      }
+    }
+
+    .pl-cover-box.is-padded {
+      padding: 26px;
+    }
+
+    .pl-cover-box.is-padded img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .pl-cover-box.is-full img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .pl-cover-box.is-popping {
+      transform: scale(0.94);
+    }
+
+    .pl-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: clamp(1.35rem, 2vw, 1.65rem);
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      color: var(--ink);
+      line-height: 1.15;
+    }
+
+    .pl-meta {
+      margin: 6px 0 0;
+      font-size: var(--text-meta);
+      color: var(--ink-muted);
+    }
+
+    .pl-list {
+      list-style: none;
+      margin: 6px 0 0;
+      padding: 0;
+    }
+
+    .pl-row {
+      display: grid;
+      grid-template-columns: 20px 54px minmax(0, 1fr) auto;
+      gap: 14px;
+      align-items: center;
+      padding: 11px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .pl-row:last-child {
+      border-bottom: 0;
+    }
+
+    .pl-idx {
+      font-size: var(--text-meta);
+      color: var(--ink-soft);
+    }
+
+    .pl-art {
+      width: 54px;
+      height: 54px;
+      border-radius: 11px;
+      object-fit: cover;
+      background: var(--well);
+      box-shadow: 0 6px 14px -8px rgba(13, 21, 41, 0.34);
+      transition: transform 200ms var(--ease-spring);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .pl-row:hover .pl-art {
+        transform: scale(1.08);
+      }
+    }
+
+    .pl-song {
+      font-size: var(--text-body);
+      font-weight: 500;
+      color: var(--ink);
+      line-height: 1.25;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .pl-artist {
+      font-size: var(--text-meta);
+      color: var(--ink-muted);
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .pl-via {
+      color: var(--blue);
+      font-weight: 500;
+    }
+
+    .pl-remove {
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      border: 0;
+      background: transparent;
+      color: var(--ink-soft);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 140ms ease, color 140ms ease;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .pl-remove:hover {
+        background: var(--well);
+        color: var(--ink);
+      }
+    }
+
+    .pl-footer {
+      margin-top: 16px;
+      padding-top: 18px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .pl-export-status {
+      font-size: var(--text-meta);
+      color: var(--ink-muted);
+      font-weight: 500;
+    }
+
+    .pl-export-status.is-confirmed {
+      color: var(--blue);
+    }
+
+    .stream-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .stream-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 999px;
+      border: 0;
+      background: var(--surface);
+      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 6px rgba(13, 21, 41, 0.06);
+      transition: transform 130ms var(--ease-out), background-color 150ms ease, color 150ms ease;
+    }
+
+    .stream-btn:active {
+      transform: scale(0.93);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .stream-btn:hover {
+        background: var(--ink);
+        color: var(--cyan);
+      }
+    }
+
+    /* ==========================================================================
+       ACT IV: DEEP INK (#14181C) — TASTE SOCIAL FLYWHEEL + CUE ACID LIME (#DCFF32)
+       Steal / Collect a Track + Taste Ripple Chain + Drop a Track + Trio A
+       ========================================================================== */
+    .band-social {
+      background: var(--vinyl);
+      color: #F4F7FB;
+      padding: 120px 0;
+      overflow: hidden;
+    }
+
+    html[data-theme="dark"] .band-social {
+      background: #08090C;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    html[data-theme="dark"] .dark-panel {
+      background: #131720;
+      box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.07);
+    }
+
+    .social-intro {
+      display: grid;
+      grid-template-columns: minmax(0, 6.8fr) minmax(0, 5.2fr);
+      gap: clamp(24px, 4vw, 60px);
+      align-items: end;
+      margin-bottom: 52px;
+    }
+
+    .band-social .section-h2 {
+      color: #FFFFFF;
+    }
+
+    .band-social .prose {
+      color: rgba(244, 247, 251, 0.78);
+      margin: 0;
+    }
+
+    .social-stage {
+      display: grid;
+      grid-template-columns: minmax(0, 6.2fr) minmax(0, 5.8fr);
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    .drop-full-panel {
+      grid-column: 1 / -1;
+    }
+
+    .drop-stage-row {
+      margin-top: 18px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.25fr);
+      gap: 16px;
+      align-items: stretch;
+    }
+
+    /* Card 1: Steal a Track + Live Taste Ripple Chain (Cue #DCFF32 Spark!) */
+    .dark-panel {
+      background: #1C222B;
+      border-radius: 26px;
+      padding: 24px 26px;
+      min-width: 0;
+    }
+
+    .panel-top {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--line-on-dark);
+    }
+
+    .panel-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: var(--text-body);
+      font-weight: 700;
+      color: #FFFFFF;
+    }
+
+    .panel-sub {
+      font-size: var(--text-meta);
+      color: var(--cyan);
+      font-weight: 500;
+    }
+
+    /* Taste Ripple Bar (You -> @mina -> @ken) */
+    .ripple-bar {
+      margin-top: 16px;
+      padding: 14px 16px;
+      border-radius: 16px;
+      background: rgba(220, 255, 50, 0.10);
+      border: 1px solid rgba(220, 255, 50, 0.28);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .ripple-chain {
+      font-family: var(--font-display);
+      font-size: var(--text-meta);
+      font-weight: 700;
+      color: var(--lime);
+      letter-spacing: -0.01em;
+    }
+
+    .ripple-note {
+      font-size: var(--text-meta);
+      color: rgba(244, 247, 251, 0.86);
+    }
+
+    .steal-list {
+      list-style: none;
+      margin: 12px 0 0;
+      padding: 0;
+    }
+
+    .steal-row {
+      display: grid;
+      grid-template-columns: 60px minmax(0, 1fr) auto;
+      gap: 14px;
+      align-items: center;
+      padding: 11px 0;
+      border-bottom: 1px solid var(--line-on-dark);
+    }
+
+    .steal-row:last-child {
+      border-bottom: 0;
+    }
+
+    .steal-art-btn {
+      position: relative;
+      width: 60px;
+      height: 60px;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 0;
+      padding: 0;
+      background: #27303D;
+      flex-shrink: 0;
+      transition: transform 220ms var(--ease-spring);
+    }
+
+    .steal-art {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .steal-art-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(11, 13, 18, 0.56);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: opacity 150ms ease;
+    }
+
+    .steal-art-chip {
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--lime);
+      color: var(--lime-ink);
+      font-family: var(--font-display);
+      font-size: 0.72rem;
+      font-weight: 700;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .steal-row:hover .steal-art-btn {
+        transform: scale(1.07);
+      }
+      .steal-row:hover .steal-art-overlay {
+        opacity: 1;
+      }
+    }
+
+    .steal-song {
+      font-size: var(--text-body);
+      font-weight: 500;
+      color: #FFFFFF;
+      line-height: 1.24;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .steal-artist {
+      font-size: var(--text-meta);
+      color: rgba(244, 247, 251, 0.68);
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .steal-via {
+      color: var(--lime);
+      font-weight: 500;
+    }
+
+    .steal-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 999px;
+      border: 0;
+      background: rgba(255, 255, 255, 0.10);
+      color: #FFFFFF;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 150ms ease, color 150ms ease, transform 150ms var(--ease-spring);
+    }
+
+    .steal-btn:active {
+      transform: scale(0.90);
+    }
+
+    .steal-btn.is-stolen {
+      background: var(--lime);
+      color: var(--lime-ink);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .steal-btn:not(.is-stolen):hover {
+        background: rgba(220, 255, 50, 0.22);
+        color: var(--lime);
+      }
+    }
+
+    /* Card 2: Pending Drop-a-Track in Official Cue Acid Lime (#DCFF32) */
+    .drop-pending {
+      margin-top: 0;
+      padding: 15px 18px;
+      border-radius: 18px;
+      background: var(--lime);
+      color: var(--lime-ink);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      transition: transform 220ms var(--ease-out), opacity 180ms ease;
+    }
+
+    .drop-pending-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .drop-pending-art {
+      width: 56px;
+      height: 56px;
+      border-radius: 12px;
+      object-fit: cover;
+      flex-shrink: 0;
+    }
+
+    .drop-pending-song {
+      font-size: var(--text-body);
+      font-weight: 700;
+      line-height: 1.22;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .drop-pending-sub {
+      font-size: var(--text-meta);
+      color: rgba(11, 13, 18, 0.72);
+    }
+
+    .drop-accept-btn {
+      border: 0;
+      background: var(--lime-ink);
+      color: var(--lime);
+      font-size: var(--text-meta);
+      font-weight: 600;
+      height: 38px;
+      padding: 0 16px;
+      border-radius: 999px;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: transform 130ms var(--ease-out);
+    }
+
+    .drop-accept-btn:active {
+      transform: scale(0.94);
+    }
+
+    .drop-choices {
+      margin-top: 0;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .drop-choice {
+      border: 0;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.065);
+      color: #FFFFFF;
+      padding: 12px 14px;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      transition: background-color 150ms ease, transform 130ms var(--ease-out);
+    }
+
+    .drop-choice:active {
+      transform: scale(0.96);
+    }
+
+    .drop-choice img {
+      width: 52px;
+      height: 52px;
+      border-radius: 11px;
+      object-fit: cover;
+      flex-shrink: 0;
+      transition: transform 200ms var(--ease-spring);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .drop-choice:hover img {
+        transform: scale(1.08);
+      }
+    }
+
+    .drop-choice-text {
+      min-width: 0;
+    }
+
+    .drop-choice-song {
+      display: block;
+      font-size: var(--text-meta);
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .drop-choice-artist {
+      display: block;
+      font-size: var(--text-meta);
+      color: var(--cyan);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .drop-choice:hover {
+        background: rgba(220, 255, 50, 0.14);
+      }
+    }
+
+    /* Official Trio A Interactive Frame (Exact refs/A.svg) */
+    .trio-frame {
+      background: #F6F8FA;
+      border-radius: 26px;
+      overflow: hidden;
+      position: relative;
+      height: 100%;
+      min-height: 340px;
+      display: flex;
+      align-items: flex-end;
+    }
+
+    .trio-svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .trio-char {
+      transform-box: fill-box;
+      transform-origin: bottom center;
+      transition: transform 280ms var(--ease-spring);
+    }
+
+    .trio-frame.is-excited .trio-char-cyan { transform: translateY(-7px); }
+    .trio-frame.is-excited .trio-char-blue { transform: translateY(-11px); }
+    .trio-frame.is-excited .trio-char-ink { transform: translateY(-6px); }
+
+    /* ==========================================================================
+       ACT V: MACRO VISION — BUILDING THE SOCIAL LAYER OF MUSIC
+       3-Layer Stack Overview + Rich Informative Interactive Roadmap Stage
+       ========================================================================== */
+    .band-roadmap {
+      background: var(--canvas);
+      padding: 112px 0;
+      transition: background-color 600ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .macro-head {
+      display: grid;
+      grid-template-columns: minmax(0, 6fr) minmax(0, 6fr);
+      gap: clamp(24px, 4.5vw, 64px);
+      align-items: end;
+      padding-bottom: 44px;
+      border-bottom: 1px solid var(--line-strong);
+    }
+
+    .macro-lead {
+      margin: 0;
+      font-size: var(--text-body);
+      line-height: 1.58;
+      color: var(--ink-muted);
+      max-width: 46ch;
+    }
+
+    /* 3-Layer Lean Macro Rail (1-line scannable architecture — zero text walls) */
+    .macro-layers {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
+      padding: 26px 0 38px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .macro-layer {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .macro-layer-k {
+      font-family: var(--font-display);
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--blue);
+      letter-spacing: 0.01em;
+    }
+
+    html[data-theme="dark"] .macro-layer-k {
+      color: var(--cyan);
+    }
+
+    .macro-layer-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: clamp(1.08rem, 1.5vw, 1.24rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      line-height: 1.2;
+    }
+
+    .macro-layer-desc {
+      margin: 0;
+      font-size: var(--text-meta);
+      line-height: 1.42;
+      color: var(--ink-muted);
+    }
+
+    .roadmap-grid {
+      margin-top: 40px;
+      display: grid;
+      grid-template-columns: minmax(0, 4.5fr) minmax(0, 7.5fr);
+      gap: clamp(28px, 4.5vw, 60px);
+      align-items: start;
+    }
+
+    .feature-tabs {
+      border-top: 1px solid var(--line-strong);
+    }
+
+    .feature-tab {
+      width: 100%;
+      border: 0;
+      border-bottom: 1px solid var(--line);
+      background: transparent;
+      padding: 18px 4px;
+      text-align: left;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+      transition: padding-left 180ms var(--ease-out), color 150ms ease;
+    }
+
+    .feature-tab-main {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .feature-tab-title {
+      font-family: var(--font-display);
+      font-size: var(--text-body);
+      font-weight: 700;
+      color: var(--ink-muted);
+      transition: color 150ms ease;
+    }
+
+    .feature-tab-sub {
+      font-size: var(--text-meta);
+      color: var(--ink-soft);
+      line-height: 1.38;
+    }
+
+    .feature-tab-state {
+      font-size: var(--text-meta);
+      font-weight: 500;
+      color: var(--ink-soft);
+      white-space: nowrap;
+      padding-top: 2px;
+    }
+
+    .feature-tab[aria-selected="true"] {
+      padding-left: 10px;
+    }
+
+    .feature-tab[aria-selected="true"] .feature-tab-title {
+      color: var(--ink);
+    }
+
+    .feature-tab[aria-selected="true"] .feature-tab-state {
+      color: var(--blue);
+      font-weight: 600;
+    }
+
+    .stage-specs {
+      margin-top: 22px;
+      padding-top: 18px;
+      border-top: 1px solid var(--line);
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .stage-spec-k {
+      font-size: var(--text-meta);
+      color: var(--ink-soft);
+    }
+
+    .stage-spec-v {
+      font-size: var(--text-meta);
+      font-weight: 600;
+      color: var(--ink);
+      margin-top: 3px;
+      line-height: 1.38;
+    }
+
+    .roadmap-stage {
+      background: var(--surface);
+      border-radius: 28px;
+      padding: 24px 26px 26px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      overflow: hidden;
+    }
+
+    /* ==========================================================================
+       ULTRA-REFINED MAGNETIC ALBUM CONSTELLATION (ACT V SOCIAL MAP)
+       Optical instrument viewport · Real sleeves · Pixel-locked silk threads
+       ========================================================================== */
+    .constellation-shell {
+      position: relative;
+      border-radius: 22px;
+      background:
+        radial-gradient(ellipse 72% 62% at 50% 44%, rgba(0, 53, 232, 0.18) 0%, rgba(10, 13, 22, 0) 70%),
+        linear-gradient(180deg, #0B0F1A 0%, #080A10 100%);
+      overflow: hidden;
+      aspect-ratio: 16 / 10.6;
+      min-height: 368px;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.10),
+        inset 0 0 0 1px rgba(137, 247, 255, 0.11),
+        0 20px 44px -26px rgba(10, 14, 28, 0.62);
+      isolation: isolate;
+    }
+
+    .constellation-field {
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(rgba(137, 247, 255, 0.10) 0.85px, transparent 1px);
+      background-size: 26px 26px;
+      -webkit-mask-image: radial-gradient(ellipse 74% 70% at 50% 44%, #000 28%, transparent 82%);
+      mask-image: radial-gradient(ellipse 74% 70% at 50% 44%, #000 28%, transparent 82%);
+      pointer-events: none;
+    }
+
+    .constellation-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .orbit-guide {
+      fill: none;
+      stroke: rgba(137, 247, 255, 0.085);
+      stroke-width: 0.85;
+    }
+
+    .orbit-guide.is-dashed {
+      stroke: rgba(137, 247, 255, 0.065);
+      stroke-dasharray: 2 7;
+    }
+
+    .mode-guide-line {
+      stroke: rgba(137, 247, 255, 0.09);
+      stroke-width: 0.75;
+      stroke-dasharray: 2 5;
+    }
+
+    .mode-guide-label {
+      fill: rgba(137, 247, 255, 0.44);
+      font-family: var(--font-display);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-anchor: middle;
+    }
+
+    .silk-edge {
+      fill: none;
+      stroke: url(#silkCyan);
+      stroke-width: 0.9;
+      stroke-linecap: round;
+      opacity: 0.42;
+      transition: opacity 420ms ease, stroke-width 320ms ease;
+    }
+
+    .silk-edge.is-primary {
+      stroke: url(#silkLime);
+      stroke-width: 1.35;
+      opacity: 0.9;
+    }
+
+    .silk-edge.is-dim {
+      opacity: 0.08;
+    }
+
+    .silk-glint {
+      fill: #DCFF32;
+      pointer-events: none;
+    }
+
+    .silk-glint.is-cyan {
+      fill: #89F7FF;
+    }
+
+    /* Floating Real Album Sleeves — anchored strictly at album art center */
+    .c-sleeve {
+      position: absolute;
+      left: 0;
+      top: 0;
+      border: 0;
+      padding: 0;
+      background: transparent;
+      cursor: pointer;
+      z-index: 2;
+      will-change: transform, opacity;
+      transition:
+        transform 620ms cubic-bezier(0.22, 1.12, 0.36, 1),
+        opacity 340ms ease;
+    }
+
+    .c-sleeve.is-center {
+      z-index: 5;
+    }
+
+    .c-sleeve.is-dim {
+      opacity: 0.2;
+      z-index: 1;
+    }
+
+    /* Subtle dark vinyl peeking exclusively behind the focused center sleeve */
+    .c-vinyl-peek {
+      display: block;
+      position: absolute;
+      inset: 7%;
+      border-radius: 999px;
+      background:
+        radial-gradient(circle at 50% 50%, var(--cyan) 0 11%, var(--blue) 11% 24%, #11151D 24% 44%, #1E2532 45%, #11151D 47% 66%, #1E2532 67%, #11151D 69% 100%);
+      box-shadow: 0 10px 22px -8px rgba(0, 0, 0, 0.85);
+      transform: translateX(0) rotate(0deg);
+      opacity: 0;
+      pointer-events: none;
+      transition: transform 420ms var(--ease-spring), opacity 260ms ease;
+    }
+
+    .c-sleeve.is-center .c-vinyl-peek {
+      opacity: 0.94;
+      transform: translateX(22%) rotate(22deg);
+    }
+
+    .c-art-frame {
+      display: block;
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      height: 100%;
+      border-radius: 18%;
+      overflow: hidden;
+      background: #141926;
+      box-shadow:
+        0 18px 36px -16px rgba(0, 0, 0, 0.88),
+        0 0 0 1px rgba(255, 255, 255, 0.16),
+        inset 0 1px 0 rgba(255, 255, 255, 0.24);
+      transition:
+        transform 240ms var(--ease-spring),
+        box-shadow 260ms ease;
+    }
+
+    .c-art-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .c-sleeve.is-center .c-art-frame {
+      box-shadow:
+        0 0 0 1.5px rgba(220, 255, 50, 0.9),
+        0 24px 54px -16px rgba(0, 53, 232, 0.64),
+        0 10px 24px -10px rgba(0, 0, 0, 0.78);
+    }
+
+    .c-sleeve.is-linked .c-art-frame {
+      box-shadow:
+        0 0 0 1px rgba(137, 247, 255, 0.36),
+        0 18px 38px -16px rgba(0, 0, 0, 0.84);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .c-sleeve:hover .c-art-frame {
+        transform: translateY(-3px) scale(1.06);
+        box-shadow:
+          0 0 0 1.5px rgba(220, 255, 50, 0.85),
+          0 24px 46px -14px rgba(0, 53, 232, 0.56);
+      }
+      .c-sleeve:hover .c-vinyl-peek {
+        opacity: 0.92;
+        transform: translateX(26%) rotate(32deg);
+      }
+    }
+
+    /* Whisper-clean floating micro-tag anchored beneath the sleeve without shifting art center */
+    .c-tag {
+      position: absolute;
+      left: 50%;
+      top: calc(100% + 7px);
+      transform: translateX(-50%);
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(12, 16, 26, 0.76);
+      -webkit-backdrop-filter: blur(12px);
+      backdrop-filter: blur(12px);
+      border: 0.5px solid rgba(255, 255, 255, 0.13);
+      color: rgba(244, 247, 251, 0.76);
+      font-family: var(--font-display);
+      font-size: 0.6875rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      line-height: 1.35;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      white-space: nowrap;
+      pointer-events: none;
+      transition: background-color 240ms ease, color 240ms ease, border-color 240ms ease;
+    }
+
+    .c-tag-song {
+      display: none;
+      font-weight: 500;
+      opacity: 0.74;
+    }
+
+    .c-sleeve.is-center .c-tag {
+      background: rgba(220, 255, 50, 0.96);
+      border-color: transparent;
+      color: var(--lime-ink);
+      padding: 2.5px 10px;
+      box-shadow: 0 8px 20px -8px rgba(220, 255, 50, 0.55);
+    }
+
+    .c-sleeve.is-center .c-tag-song {
+      display: inline;
+    }
+
+    /* Hairline bottom instrument HUD (always single crisp row) */
+    .map-hud {
+      position: absolute;
+      left: 14px;
+      right: 14px;
+      bottom: 12px;
+      z-index: 6;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      pointer-events: none;
+    }
+
+    .map-status-pill {
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(10, 13, 20, 0.74);
+      -webkit-backdrop-filter: blur(14px);
+      backdrop-filter: blur(14px);
+      border: 0.5px solid rgba(255, 255, 255, 0.12);
+      color: rgba(244, 247, 251, 0.78);
+      font-size: 0.75rem;
+      font-weight: 500;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      min-width: 0;
+    }
+
+    .map-status-pill b {
+      color: var(--lime);
+      font-family: var(--font-display);
+      font-weight: 700;
+    }
+
+    .map-replay-btn {
+      pointer-events: auto;
+      border: 0.5px solid rgba(255, 255, 255, 0.16);
+      height: 29px;
+      padding: 0 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      -webkit-backdrop-filter: blur(12px);
+      backdrop-filter: blur(12px);
+      color: rgba(255, 255, 255, 0.92);
+      font-family: var(--font-display);
+      font-size: 0.75rem;
+      font-weight: 600;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease, transform 140ms var(--ease-out);
+    }
+
+    .map-replay-btn:active {
+      transform: scale(0.94);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .map-replay-btn:hover {
+        background: var(--lime);
+        border-color: var(--lime);
+        color: var(--lime-ink);
+      }
+    }
+
+    .stage-meta-box {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .stage-heading {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: clamp(1.35rem, 2vw, 1.65rem);
+      font-weight: 700;
+      letter-spacing: -0.028em;
+      color: var(--ink);
+      line-height: 1.15;
+    }
+
+    .stage-desc {
+      margin: 0;
+      font-size: var(--text-meta);
+      line-height: 1.54;
+      color: var(--ink-muted);
+      max-width: 58ch;
+    }
+
+    /* Interactive visual widgets inside the 4 ongoing feature panels */
+    .spark-card {
+      margin-top: 24px;
+      padding: 18px 20px;
+      border-radius: 20px;
+      background: var(--vinyl);
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .spark-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .spark-left img {
+      width: 74px;
+      height: 74px;
+      border-radius: 14px;
+      object-fit: cover;
+      flex-shrink: 0;
+      transition: transform 220ms var(--ease-spring);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .spark-card:hover .spark-left img {
+        transform: scale(1.07) rotate(-2deg);
+      }
+    }
+
+    .spark-mark {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--lime);
+      color: var(--lime-ink);
+      font-family: var(--font-display);
+      font-size: var(--text-meta);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .zine-strip {
+      margin-top: 24px;
+      padding: 20px;
+      border-radius: 20px;
+      background: var(--well);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .zine-top {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .zine-issue {
+      font-family: var(--font-display);
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .zine-time {
+      font-size: var(--text-meta);
+      color: var(--blue);
+      font-weight: 600;
+    }
+
+    .zine-covers {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .zine-tile {
+      position: relative;
+      border-radius: 14px;
+      overflow: hidden;
+      aspect-ratio: 1;
+      box-shadow: 0 12px 22px -12px rgba(13, 21, 41, 0.38);
+      transition: transform 220ms var(--ease-spring);
+    }
+
+    .zine-tile img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .zine-tile-label {
+      position: absolute;
+      left: 6px;
+      right: 6px;
+      bottom: 6px;
+      padding: 4px 8px;
+      border-radius: 8px;
+      background: rgba(11, 13, 18, 0.82);
+      color: var(--lime);
+      font-size: 0.72rem;
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      opacity: 0;
+      transform: translateY(4px);
+      transition: opacity 160ms ease, transform 180ms var(--ease-out);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .zine-tile:hover {
+        transform: translateY(-5px) scale(1.04);
+      }
+      .zine-tile:hover .zine-tile-label {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .twin-stage {
+      margin-top: 24px;
+      padding: 20px;
+      border-radius: 20px;
+      background: var(--blue);
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .twin-wave {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .twin-wave img {
+      width: 74px;
+      height: 74px;
+      border-radius: 14px;
+      object-fit: cover;
+      transition: transform 220ms var(--ease-spring);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .twin-stage:hover .twin-wave img {
+        transform: scale(1.07) rotate(2deg);
+      }
+    }
+
+    /* ==========================================================================
+       ACT VI: FULL-BLEED ICE CYAN (#89F7FF · 08 HALO) FINALE + CLEAN FOOTER
+       ========================================================================== */
+    .band-halo {
+      background: var(--cyan);
+      color: var(--ink);
+      padding: 104px 0;
+      transition: background-color 600ms cubic-bezier(0.22, 1, 0.36, 1), color 320ms ease;
+    }
+
+    /* In OLED Dark Mode, Act VI shifts to Official 08R Electric Blue (no blinding bright flash!) */
+    html[data-theme="dark"] .band-halo {
+      background: var(--blue);
+      color: #FFFFFF;
+    }
+
+    html[data-theme="dark"] .band-halo .section-h2,
+    html[data-theme="dark"] .band-halo .email-display {
+      color: #FFFFFF;
+    }
+
+    html[data-theme="dark"] .band-halo .prose,
+    html[data-theme="dark"] .band-halo .beta-note {
+      color: rgba(255, 255, 255, 0.8);
+    }
+
+    html[data-theme="dark"] .band-halo .copy-btn {
+      background: rgba(255, 255, 255, 0.16);
+      color: #FFFFFF;
+    }
+
+    html[data-theme="dark"] .band-halo .copy-btn.is-copied {
+      background: var(--lime);
+      color: var(--lime-ink);
+    }
+
+    html[data-theme="dark"] .band-halo .primary-cta {
+      background: #FFFFFF;
+      color: #0A0B0E;
+      box-shadow: 0 14px 32px -14px rgba(0, 0, 0, 0.45);
+    }
+
+    html[data-theme="dark"] .band-halo .beta-row {
+      border-top-color: rgba(255, 255, 255, 0.22);
+    }
+
+    html[data-theme="dark"] .band-halo .beta-link {
+      color: var(--cyan);
+    }
+
+    html[data-theme="dark"] .site-footer {
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .halo-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 6fr) minmax(0, 6fr);
+      gap: clamp(32px, 5vw, 80px);
+      align-items: start;
+    }
+
+    .band-halo .prose {
+      color: rgba(13, 21, 41, 0.78);
+    }
+
+    .access-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .email-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .email-display {
+      font-family: var(--font-display);
+      font-size: clamp(1.75rem, 3.1vw, 2.5rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+      transition: color 150ms ease;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .email-display:hover {
+        color: var(--blue);
+      }
+    }
+
+    .copy-btn {
+      border: 0;
+      background: rgba(13, 21, 41, 0.11);
+      color: var(--ink);
+      font-size: var(--text-meta);
+      font-weight: 600;
+      height: 38px;
+      padding: 0 16px;
+      border-radius: 999px;
+      transition: background-color 150ms ease, color 150ms ease, transform 130ms var(--ease-out);
+    }
+
+    .copy-btn:active {
+      transform: scale(0.95);
+    }
+
+    .copy-btn.is-copied {
+      background: var(--ink);
+      color: var(--lime);
+    }
+
+    .beta-row {
+      margin-top: 8px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(13, 21, 41, 0.16);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .beta-note {
+      font-size: var(--text-meta);
+      color: rgba(13, 21, 41, 0.76);
+    }
+
+    .beta-link {
+      font-size: var(--text-meta);
+      font-weight: 700;
+      color: var(--blue);
+      padding: 8px 0;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: transform 150ms var(--ease-out);
+    }
+
+    .beta-link:active {
+      transform: scale(0.97);
+    }
+
+    .site-footer {
+      background: var(--canvas);
+      padding: 32px 0 44px;
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .footer-logo img {
+      height: 24px;
+      width: auto;
+    }
+
+    .footer-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      flex-wrap: wrap;
+      font-size: var(--text-meta);
+      color: var(--ink-muted);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .footer-links a:hover {
+        color: var(--blue);
+      }
+    }
+
+    /* ==========================================================================
+       RESPONSIVE BREAKPOINTS (TABLET & MOBILE 390PX)
+       ========================================================================== */
+    @media (max-width: 980px) {
+      .discover-stage,
+      .taste-grid,
+      .social-intro,
+      .social-stage,
+      .drop-stage-row,
+      .macro-head,
+      .macro-layers,
+      .roadmap-grid,
+      .halo-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .trio-frame {
+        aspect-ratio: 375 / 310;
+        height: auto;
+        min-height: 0;
+      }
+
+      .flow-bridge {
+        transform: rotate(90deg);
+      }
+
+      .blue-peek-b {
+        display: none;
+      }
+
+      .orbit-1 { left: 3%; top: 10%; }
+      .orbit-2 { right: 3%; top: 10%; }
+      .orbit-3 { left: 3%; bottom: 8%; }
+      .orbit-4 { right: 3%; bottom: 8%; }
+    }
+
+    @media (max-width: 640px) {
+      :root {
+        --container: min(1240px, 100% - 36px);
+      }
+
+      .nav-bar {
+        height: 58px;
+      }
+
+      .nav-hide-mobile {
+        display: none;
+      }
+
+      .hero {
+        min-height: 86svh;
+        padding: 88px 0 64px;
+      }
+
+      .orbit-1 { width: 84px; left: 4%; top: 10%; border-radius: 16px; }
+      .orbit-2 { width: 80px; right: 4%; top: 11%; border-radius: 16px; }
+      .orbit-3 { width: 86px; left: 5%; bottom: 7%; border-radius: 16px; }
+      .orbit-4 { width: 80px; right: 5%; bottom: 8%; border-radius: 16px; }
+
+      .hero-mascot-corner {
+        display: none;
+      }
+
+      .hero-logo-img {
+        width: 230px;
+      }
+
+      .hero-title {
+        font-size: clamp(2.25rem, 10.5vw, 3rem);
+      }
+
+      .primary-cta {
+        width: 100%;
+      }
+
+      .band-blue,
+      .band-taste,
+      .band-social,
+      .band-roadmap,
+      .band-halo {
+        padding: 76px 0;
+      }
+
+      .discover-stage {
+        padding: 20px 16px;
+        border-radius: 24px;
+        gap: 16px;
+      }
+
+      .seed-hero-wrap {
+        max-width: 260px;
+      }
+
+      .seed-vinyl {
+        display: none;
+      }
+
+      .seed-seg {
+        width: 100%;
+      }
+
+      .seed-seg-btn {
+        font-size: 0.8125rem;
+        padding: 6px 4px;
+      }
+
+      .track-row {
+        grid-template-columns: 18px 54px minmax(0, 1fr) auto;
+        gap: 11px;
+        padding: 9px 4px;
+      }
+
+      .track-art-wrap {
+        width: 54px;
+        height: 54px;
+      }
+
+      .cover-picker {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .playlist-card,
+      .dark-panel,
+      .roadmap-stage {
+        padding: 22px 18px;
+        border-radius: 22px;
+      }
+
+      .pl-sleeve-stage,
+      .pl-cover-box {
+        width: 96px;
+        height: 96px;
+        border-radius: 18px;
+      }
+
+      .pl-vinyl-disc {
+        display: none;
+      }
+
+      .pl-cover-box.is-padded {
+        padding: 18px;
+      }
+
+      .pl-row {
+        grid-template-columns: 18px 46px minmax(0, 1fr) auto;
+      }
+
+      .pl-art {
+        width: 46px;
+        height: 46px;
+      }
+
+      .drop-choices {
+        grid-template-columns: 1fr;
+      }
+
+      .stage-specs {
+        grid-template-columns: 1fr;
+      }
+
+      .constellation-shell {
+        aspect-ratio: 4 / 3.9;
+        min-height: 308px;
+      }
+
+      .c-tag {
+        top: calc(100% + 5px);
+        padding: 1.5px 6px;
+        font-size: 0.625rem;
+      }
+
+      .c-sleeve.is-center .c-tag {
+        padding: 2px 7px;
+      }
+
+      .c-sleeve.is-center .c-tag-song {
+        display: none;
+      }
+
+      .map-hud {
+        left: 10px;
+        right: 10px;
+        bottom: 10px;
+        gap: 6px;
+      }
+
+      .map-status-pill {
+        padding: 4px 9px;
+        font-size: 0.6875rem;
+      }
+
+      .map-replay-btn {
+        height: 26px;
+        padding: 0 9px;
+        font-size: 0.6875rem;
+      }
+
+      .footer-inner {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 14px;
+      }
+
+      .footer-links {
+        gap: 16px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+      .js-ready .reveal {
+        opacity: 1 !important;
+        transform: none !important;
+      }
+    }
+
+    @media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+      .site-header.is-scrolled {
+        background: var(--canvas);
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header" id="siteHeader">
+    <div class="wrap nav-bar">
+      <a class="nav-brand" href="#top" aria-label="Jeli home">
+        <img id="navLogoImg" src="assets/jeli-horizontal-blue.svg" alt="Jeli" width="84" height="31" />
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a class="nav-link nav-hide-mobile" href="#discover">Discover</a>
+        <a class="nav-link nav-hide-mobile" href="#taste">Playlists</a>
+        <a class="nav-link nav-hide-mobile" href="#social">Social</a>
+        <a class="nav-link nav-hide-mobile" href="#next">Upcoming</a>
+        <a class="nav-link nav-link-beta" href="https://melodyxyz.vercel.app" target="_blank" rel="noopener">Open Beta</a>
+        <button class="dn-switch" type="button" role="switch" id="themeToggle" aria-checked="true" aria-label="Switch between day and night mode">
+          <span class="dn-thumb" id="dnThumb">
+            <canvas class="dn-canvas" id="dnCanvas" width="88" height="88" aria-hidden="true"></canvas>
+          </span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- ACT I: OFFICIAL JELI LOGO HERO + SCROLL-DRIVEN ORBITING REAL ALBUM COVERS -->
+    <section class="hero" id="heroSection">
+      <div class="hero-orbit">
+        <div class="orbit-sleeve orbit-1" data-orbit="-1,-0.6,-7" role="button" tabindex="0" aria-label="Use My Jinji by Sunset Rollercoaster as seed">
+          <div class="orbit-sleeve-inner">
+            <img src="https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/11/d8/2a/11d82a9a-af9c-4aba-3f3d-f2443cb7f8c8/5021732418715.jpg/600x600bb.jpg" alt="My Jinji album cover" width="192" height="192" />
+            <div class="orbit-tag">
+              <div style="min-width:0;">
+                <div class="orbit-tag-title">My Jinji</div>
+                <div class="orbit-tag-sub">Sunset Rollercoaster</div>
+              </div>
+              <span class="orbit-tag-cue" aria-hidden="true">
+                <svg width="12" height="12" viewBox="0 0 16 16" fill="none"><path d="M3.5 8H12.5M12.5 8L8.5 4M12.5 8L8.5 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+            </div>
+          </div>
+        </div>
+        <div class="orbit-sleeve orbit-2" data-orbit="1,-0.5,6" role="button" tabindex="0" aria-label="Use Blonde by Frank Ocean as seed">
+          <div class="orbit-sleeve-inner">
+            <img src="https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/bb/45/68/bb4568f3-68cd-619d-fbcb-4e179916545d/BlondCover-Final.jpg/600x600bb.jpg" alt="Blonde album cover" width="182" height="182" />
+            <div class="orbit-tag">
+              <div style="min-width:0;">
+                <div class="orbit-tag-title">Blonde</div>
+                <div class="orbit-tag-sub">Frank Ocean</div>
+              </div>
+              <span class="orbit-tag-cue" aria-hidden="true">
+                <svg width="12" height="12" viewBox="0 0 16 16" fill="none"><path d="M3.5 8H12.5M12.5 8L8.5 4M12.5 8L8.5 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+            </div>
+          </div>
+        </div>
+        <div class="orbit-sleeve orbit-3" data-orbit="-0.9,0.7,5" role="button" tabindex="0" aria-label="Use Oncle Jazz by Men I Trust as seed">
+          <div class="orbit-sleeve-inner">
+            <img src="https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/50/c6/94/50c694d6-36cd-8808-5da3-d677b7726b6c/artwork.jpg/600x600bb.jpg" alt="Oncle Jazz album cover" width="198" height="198" />
+            <div class="orbit-tag">
+              <div style="min-width:0;">
+                <div class="orbit-tag-title">Oncle Jazz</div>
+                <div class="orbit-tag-sub">Men I Trust</div>
+              </div>
+              <span class="orbit-tag-cue" aria-hidden="true">
+                <svg width="12" height="12" viewBox="0 0 16 16" fill="none"><path d="M3.5 8H12.5M12.5 8L8.5 4M12.5 8L8.5 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+            </div>
+          </div>
+        </div>
+        <div class="orbit-sleeve orbit-4" data-orbit="0.9,0.65,-5" role="button" tabindex="0" aria-label="Use For Lovers by Lamp as seed">
+          <div class="orbit-sleeve-inner">
+            <img src="https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/96/34/bd/9634bd06-4484-3792-ce1b-a64a96710d22/4521640105079_cover.jpg/600x600bb.jpg" alt="For Lovers album cover" width="186" height="186" />
+            <div class="orbit-tag">
+              <div style="min-width:0;">
+                <div class="orbit-tag-title">For Lovers</div>
+                <div class="orbit-tag-sub">Lamp</div>
+              </div>
+              <span class="orbit-tag-cue" aria-hidden="true">
+                <svg width="12" height="12" viewBox="0 0 16 16" fill="none"><path d="M3.5 8H12.5M12.5 8L8.5 4M12.5 8L8.5 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Subtle official Peeking B entering on scroll -->
+      <svg class="hero-mascot-corner" id="heroCornerMascot" viewBox="0 0 375 330" aria-hidden="true">
+        <path fill="#0035E8" d="M453 380H50C-16 286 26 189 102 168C112 78 194 14 294 14C395 14 453 68 453 157Z" />
+        <g transform="translate(35 18) rotate(-22 174 165)" fill="#89F7FF">
+          <g class="mascot-eyes" id="heroCornerEyes">
+            <rect x="103" y="142" width="52" height="92" rx="26" />
+            <rect x="197" y="142" width="52" height="92" rx="26" />
+          </g>
+        </g>
+      </svg>
+
+      <div class="wrap">
+        <div class="hero-core" id="heroCore">
+          <div class="hero-logo-stage">
+            <img class="hero-logo-img" id="heroLogoImg" src="assets/jeli-horizontal-blue.svg" alt="Jeli" width="450" height="166" />
+          </div>
+          <h1 class="hero-title">Music you can’t keep to yourself.</h1>
+          <p class="hero-copy">AI playlists from one song you love.</p>
+          <a class="primary-cta" href="mailto:team@usejeli.com?subject=Jeli%20Early%20Access">
+            <span>Request Early Access</span>
+            <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M3.5 8H12.5M12.5 8L8.5 4M12.5 8L8.5 12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACT II: ELECTRIC BLUE (#0035E8 · 08R) — BIG SEED ALBUM LEFT → 5 PICKS RIGHT -->
+    <section class="band-blue" id="discover">
+      <div class="wrap">
+        <div class="discover-top reveal" data-reveal="up">
+          <h2 class="section-h2">Songs you didn’t<br />know you’d love.</h2>
+          <div class="ai-signals" aria-label="AI discovery highlights">
+            <div class="ai-signal">
+              <span class="ai-signal-icon" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2 8.5V7.5M5 11V5M8 13V3M11 10.5V5.5M14 9V7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+              </span>
+              <span>Mood, texture, groove</span>
+            </div>
+            <div class="ai-signal">
+              <span class="ai-signal-icon is-lime" aria-hidden="true">
+                <svg width="15" height="15" viewBox="0 0 16 16" fill="none"><path d="M8 2.5L9.5 6.5L13.5 8L9.5 9.5L8 13.5L6.5 9.5L2.5 8L6.5 6.5L8 2.5Z" fill="currentColor"/></svg>
+              </span>
+              <span>5 picks · Dig deeper</span>
+            </div>
+            <div class="ai-signal">
+              <span class="ai-signal-icon" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3.5 8.2L6.6 11.3L12.7 5.2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+              <span>Real catalogs · One-tap export</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- FULL-WIDTH VISUAL SPLIT: HUGE SEED ALBUM (LEFT) → 5 PICKS (RIGHT) -->
+        <div class="discover-stage reveal" data-reveal="scale" aria-label="Interactive seed album to five curated picks">
+          <!-- LEFT: BIG SEED ALBUM -->
+          <div class="seed-column">
+            <div class="seed-hero-wrap" id="seedHeroWrap" title="Hover to pull out the vinyl">
+              <div class="seed-vinyl" id="seedVinyl" aria-hidden="true"></div>
+              <img class="seed-hero-art" id="seedArt" src="https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/11/d8/2a/11d82a9a-af9c-4aba-3f3d-f2443cb7f8c8/5021732418715.jpg/600x600bb.jpg" alt="Seed album cover" width="340" height="340" />
+              <div class="seed-hero-overlay">
+                <div style="min-width:0;">
+                  <div class="seed-hero-song" id="seedSong">My Jinji</div>
+                  <div class="seed-hero-artist" id="seedArtist">Sunset Rollercoaster</div>
+                </div>
+                <span class="seed-hero-dot" aria-hidden="true"></span>
+              </div>
+            </div>
+
+            <div class="seed-controls">
+              <div class="seed-seg" role="tablist" aria-label="Seed song presets">
+                <span class="seed-seg-thumb" id="seedThumb" aria-hidden="true"></span>
+                <button class="seed-seg-btn" type="button" role="tab" aria-selected="true" data-seed="0">My Jinji</button>
+                <button class="seed-seg-btn" type="button" role="tab" aria-selected="false" data-seed="1">Blonde</button>
+                <button class="seed-seg-btn" type="button" role="tab" aria-selected="false" data-seed="2">Last Dance</button>
+              </div>
+
+              <div class="niche-row">
+                <span class="niche-title" id="nicheLabel">Dig deeper</span>
+                <button class="ios-switch" type="button" role="switch" id="nicheToggle" aria-checked="false" aria-label="Toggle deeper cuts">
+                  <span class="ios-switch-knob"></span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- CENTER: VISUAL FLOW ARROW -->
+          <div class="flow-bridge" aria-hidden="true">
+            <span class="flow-arrow" id="flowArrow">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3.5 8H12.5M12.5 8L8.5 4M12.5 8L8.5 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+          </div>
+
+          <!-- RIGHT: 5 CURATED PICKS -->
+          <div class="picks-column">
+            <div class="picks-top">
+              <span class="picks-label" id="seedModeLabel">5 curated picks</span>
+              <span class="console-kept tnum" id="keptCounter">4 in shelf</span>
+            </div>
+
+            <ol class="track-list" id="trackList"></ol>
+
+            <div class="undo-strip" id="undoStrip" hidden>
+              <span id="undoLabel">Skipped track</span>
+              <button class="undo-btn" type="button" id="undoBtn">Undo</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Playful Official Cyan Peeking B reacting at bottom-right edge -->
+      <svg class="blue-peek-b" id="peekBSvg" viewBox="0 0 375 330" aria-hidden="true">
+        <path fill="#89F7FF" d="M453 380H50C-16 286 26 189 102 168C112 78 194 14 294 14C395 14 453 68 453 157Z" />
+        <g transform="translate(35 18) rotate(-22 174 165)" fill="#0035E8">
+          <g class="mascot-eyes" id="eyesPeekB">
+            <rect x="103" y="142" width="52" height="92" rx="26" />
+            <rect x="197" y="142" width="52" height="92" rx="26" />
+          </g>
+        </g>
+      </svg>
+    </section>
+
+    <!-- ACT III: PURE WHITE WALL — LIVING PLAYLIST + REAL 2×2 COLLAGE & JELI COVERS -->
+    <section class="band-taste" id="taste">
+      <div class="wrap taste-grid">
+        <div class="reveal" data-reveal="left">
+          <h2 class="section-h2">A playlist is never finished.</h2>
+          <p class="prose">Add a song. Change the cover.</p>
+
+          <div class="cover-studio">
+            <div class="studio-label">Choose a cover</div>
+            <div class="cover-picker" role="group" aria-label="Playlist cover styles">
+              <button class="cover-opt" type="button" aria-pressed="true" data-cover="collage">
+                <span class="cover-thumb" id="collageThumbPreview"></span>
+                <span class="cover-opt-name">2x2 Art</span>
+              </button>
+
+              <button class="cover-opt" type="button" aria-pressed="false" data-cover="halo">
+                <span class="cover-thumb cover-thumb-halo">
+                  <img src="assets/jeli-symbol-blue.svg" alt="Halo cover" width="64" height="64" />
+                </span>
+                <span class="cover-opt-name">Halo</span>
+              </button>
+
+              <button class="cover-opt" type="button" aria-pressed="false" data-cover="reverse">
+                <span class="cover-thumb cover-thumb-reverse">
+                  <img src="assets/jeli-symbol-cyan.svg" alt="Cobalt cover" width="64" height="64" />
+                </span>
+                <span class="cover-opt-name">Cobalt</span>
+              </button>
+
+              <button class="cover-opt" type="button" aria-pressed="false" data-cover="trio">
+                <span class="cover-thumb cover-thumb-trio">
+                  <img src="assets/jeli-trio-a.svg" alt="Trio cover" width="96" height="84" />
+                </span>
+                <span class="cover-opt-name">Trio</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="rename-block">
+            <label class="studio-label" for="playlistTitleInput" style="display:block;">Name your playlist</label>
+            <input class="rename-input" id="playlistTitleInput" type="text" value="Late Transit" maxlength="32" autocomplete="off" />
+          </div>
+        </div>
+
+        <div class="playlist-card reveal" data-reveal="right" aria-live="polite">
+          <div class="pl-header">
+            <div class="pl-sleeve-stage" id="plSleeveStage" title="Hover to pull out the vinyl">
+              <div class="pl-vinyl-disc" aria-hidden="true"></div>
+              <div class="pl-cover-box" id="livePlCover"></div>
+            </div>
+            <div>
+              <h3 class="pl-title" id="livePlTitle">Late Transit</h3>
+              <p class="pl-meta tnum" id="livePlMeta">Living playlist · 4 tracks</p>
+            </div>
+          </div>
+
+          <ol class="pl-list" id="livePlList"></ol>
+
+          <div class="pl-footer">
+            <span class="pl-export-status" id="exportStatus">Export to your player</span>
+            <div class="stream-group" aria-label="Export to streaming player">
+              <button class="stream-btn" type="button" data-platform="Spotify" aria-label="Export to Spotify">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.58 14.42c-.18.3-.56.39-.86.21-2.36-1.44-5.33-1.77-8.83-.97-.34.08-.68-.13-.76-.47-.08-.34.13-.68.47-.76 3.83-.87 7.12-.5 9.77 1.13.3.18.39.56.21.86zm1.22-2.72c-.23.37-.71.49-1.08.26-2.7-1.66-6.82-2.14-10.01-1.17-.42.13-.87-.11-1-.53-.13-.42.11-.87.53-1 3.65-1.11 8.19-.57 11.3 1.35.37.23.49.71.26 1.09zm.1-2.83c-3.24-1.92-8.58-2.1-11.67-1.16-.5.15-1.02-.13-1.17-.63-.15-.5.13-1.02.63-1.17 3.55-1.08 9.45-.87 13.18 1.34.45.27.59.85.33 1.3-.27.44-.85.59-1.3.32z" />
+                </svg>
+              </button>
+              <button class="stream-btn" type="button" data-platform="Apple Music" aria-label="Export to Apple Music">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <rect x="2" y="2" width="20" height="20" rx="5.2" fill="currentColor" />
+                  <path class="am-note" d="M16.2 7.2L10.3 8.5V14.7C10.3 15.8 9.4 16.6 8.3 16.6C7.2 16.6 6.4 15.8 6.4 14.8C6.4 13.8 7.2 13 8.3 13C8.7 13 9 13.1 9.3 13.3V7.6L17.2 5.9V13.4C17.2 14.5 16.3 15.3 15.2 15.3C14.1 15.3 13.3 14.5 13.3 13.5C13.3 12.5 14.1 11.7 15.2 11.7C15.6 11.7 15.9 11.8 16.2 12V7.2Z" fill="#FFFFFF" />
+                </svg>
+              </button>
+              <button class="stream-btn" type="button" data-platform="YouTube Music" aria-label="Export to YouTube Music">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <circle cx="12" cy="12" r="9.5" stroke="currentColor" stroke-width="1.9" />
+                  <circle cx="12" cy="12" r="6" stroke="currentColor" stroke-width="1.2" opacity="0.55" />
+                  <path d="M10.2 9.1L15.1 12L10.2 14.9V9.1Z" fill="currentColor" />
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACT IV: DEEP INK (#14181C) — TASTE SOCIAL FLYWHEEL + CUE ACID LIME (#DCFF32) -->
+    <section class="band-social" id="social">
+      <div class="wrap">
+        <div class="social-intro">
+          <h2 class="section-h2 reveal" data-reveal="left">Steal a song.<br />Send one back.</h2>
+          <p class="prose reveal" data-reveal="right">Your friend’s name stays with the song wherever it goes.</p>
+        </div>
+
+        <div class="social-stage">
+          <!-- Top-Left: Steal / Collect a Track + Live Taste Ripple -->
+          <div class="dark-panel reveal" data-reveal="up">
+            <div class="panel-top">
+              <h3 class="panel-title">Night Bus</h3>
+              <span class="panel-sub">@mina's shelf · tap + to collect</span>
+            </div>
+
+            <div class="ripple-bar">
+              <span class="ripple-chain" id="rippleChain">@mina → You</span>
+              <span class="ripple-note tnum" id="rippleCount">Collect a track to spark a taste chain</span>
+            </div>
+
+            <ul class="steal-list" id="stealList"></ul>
+          </div>
+
+          <!-- Top-Right: Official Trio A reacting to every Steal & Drop -->
+          <div class="trio-frame reveal" data-reveal="right" id="trioFrame">
+            <svg class="trio-svg" viewBox="0 0 375 330" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Three Jeli characters huddled together listening">
+              <g class="trio-char trio-char-cyan">
+                <g transform="rotate(15 257 151)">
+                  <path fill="#89F7FF" d="M153 195V119C153 65 195 27 246 27H332V201C332 214 323 222 312 222H178Q153 222 153 195Z" />
+                  <g class="mascot-eyes" id="trioEyesCyan" fill="#14181C">
+                    <rect x="198" y="116" width="20" height="36" rx="10" />
+                    <rect x="234" y="116" width="20" height="36" rx="10" />
+                  </g>
+                </g>
+              </g>
+              <g class="trio-char trio-char-blue">
+                <g transform="rotate(-12 96 233)">
+                  <path fill="#0035E8" d="M-52 391V132H89C163 132 220 188 220 259V391Z" />
+                  <g class="mascot-eyes" id="trioEyesBlue" fill="#89F7FF">
+                    <rect x="99" y="198" width="29" height="51" rx="14.5" />
+                    <rect x="150" y="198" width="29" height="51" rx="14.5" />
+                  </g>
+                </g>
+              </g>
+              <g class="trio-char trio-char-ink">
+                <g transform="rotate(12 306 284)">
+                  <path fill="#14181C" d="M170 380V314A110 110 0 0 1 390 314V380Z" />
+                  <g class="mascot-eyes" id="trioEyesInk" fill="#89F7FF">
+                    <rect x="233" y="246" width="18" height="32" rx="9" />
+                    <rect x="266" y="246" width="18" height="32" rx="9" />
+                  </g>
+                </g>
+              </g>
+            </svg>
+          </div>
+
+          <!-- Bottom Full-Width Horizontal Stage: Drop a Track -->
+          <div class="dark-panel drop-full-panel reveal" data-reveal="up">
+            <div class="panel-top">
+              <h3 class="panel-title">Drop a track</h3>
+              <span class="panel-sub">Send one song to @mina</span>
+            </div>
+
+            <div class="drop-stage-row">
+              <div class="drop-pending" id="dropPending">
+                <div class="drop-pending-left">
+                  <img class="drop-pending-art" id="dropPendingArt" src="https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/a0/b1/28/a0b128b5-4340-4f10-da1a-4d32f434557e/cover.jpg/600x600bb.jpg" alt="" width="56" height="56" />
+                  <div style="min-width:0;">
+                    <div class="drop-pending-song" id="dropPendingSong">Locket · Crumb</div>
+                    <div class="drop-pending-sub" id="dropPendingSub">Waiting on @mina's shelf · dropped by @you</div>
+                  </div>
+                </div>
+                <button class="drop-accept-btn" type="button" id="dropAcceptBtn">Accept</button>
+              </div>
+
+              <div class="drop-choices">
+                <button class="drop-choice" type="button" data-drop-song="Locket" data-drop-artist="Crumb" data-drop-art="https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/a0/b1/28/a0b128b5-4340-4f10-da1a-4d32f434557e/cover.jpg/600x600bb.jpg">
+                  <img src="https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/a0/b1/28/a0b128b5-4340-4f10-da1a-4d32f434557e/cover.jpg/600x600bb.jpg" alt="" width="52" height="52" />
+                  <span class="drop-choice-text">
+                    <span class="drop-choice-song">Locket</span>
+                    <span class="drop-choice-artist">Crumb</span>
+                  </span>
+                </button>
+                <button class="drop-choice" type="button" data-drop-song="Kingston" data-drop-artist="Faye Webster" data-drop-art="https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/79/85/4e/79854e3b-cdc6-104a-eb43-39f0b04d8a64/dj.vnuqzcui.jpg/600x600bb.jpg">
+                  <img src="https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/79/85/4e/79854e3b-cdc6-104a-eb43-39f0b04d8a64/dj.vnuqzcui.jpg/600x600bb.jpg" alt="" width="52" height="52" />
+                  <span class="drop-choice-text">
+                    <span class="drop-choice-song">Kingston</span>
+                    <span class="drop-choice-artist">Faye Webster</span>
+                  </span>
+                </button>
+                <button class="drop-choice" type="button" data-drop-song="Hold On" data-drop-artist="The Internet" data-drop-art="https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/a7/9a/2d/a79a2dda-d97d-4225-bd7c-6a8b80715a01/886447110089.jpg/600x600bb.jpg">
+                  <img src="https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/a7/9a/2d/a79a2dda-d97d-4225-bd7c-6a8b80715a01/886447110089.jpg/600x600bb.jpg" alt="" width="52" height="52" />
+                  <span class="drop-choice-text">
+                    <span class="drop-choice-song">Hold On</span>
+                    <span class="drop-choice-artist">The Internet</span>
+                  </span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACT V: BUILDING THE SOCIAL LAYER OF MUSIC (LEAN COPY SLOTS FOR GROK + CONSTELLATION) -->
+    <section class="band-roadmap" id="next">
+      <div class="wrap">
+        <div class="macro-head reveal" data-reveal="up">
+          <!-- COPY-SLOT[V-headline]: max 6 words -->
+          <h2 class="section-h2">How a song<br />becomes ours.</h2>
+          <!-- COPY-SLOT[V-lead]: max 16 words (1–2 lines) -->
+          <p class="macro-lead">By the first chorus, you already know who needs to hear it.</p>
+        </div>
+
+        <!-- Lean 3-Layer Stack Rail — COPY-SLOT[V-layers]: 3x (title 2–3 words + desc 5–7 words) -->
+        <div class="macro-layers reveal" data-reveal="up">
+          <div class="macro-layer">
+            <span class="macro-layer-k">01 · Discovery</span>
+            <h3 class="macro-layer-title">AI picks</h3>
+            <p class="macro-layer-desc">Hear 30 seconds of each song.</p>
+          </div>
+          <div class="macro-layer">
+            <span class="macro-layer-k">02 · Playlists</span>
+            <h3 class="macro-layer-title">Your collection</h3>
+            <p class="macro-layer-desc">Export to Spotify, Apple Music or YouTube Music.</p>
+          </div>
+          <div class="macro-layer">
+            <span class="macro-layer-k">03 · Friends</span>
+            <h3 class="macro-layer-title">Shared credit</h3>
+            <p class="macro-layer-desc">See who passed each song along.</p>
+          </div>
+        </div>
+
+        <div class="roadmap-grid">
+          <div class="feature-tabs reveal" data-reveal="left" role="tablist" aria-label="Ongoing and upcoming Jeli features">
+            <button class="feature-tab" type="button" role="tab" aria-selected="true" data-feature="ripple">
+              <span class="feature-tab-main">
+                <span class="feature-tab-title">Taste Ripple</span>
+                <span class="feature-tab-sub">From friend to friend</span>
+              </span>
+              <span class="feature-tab-state">In progress</span>
+            </button>
+            <button class="feature-tab" type="button" role="tab" aria-selected="false" data-feature="finder">
+              <span class="feature-tab-main">
+                <span class="feature-tab-title">First Finder</span>
+                <span class="feature-tab-sub">First in your circle</span>
+              </span>
+              <span class="feature-tab-state">In progress</span>
+            </button>
+            <button class="feature-tab" type="button" role="tab" aria-selected="false" data-feature="zine">
+              <span class="feature-tab-main">
+                <span class="feature-tab-title">Sunday Weekly Issue</span>
+                <span class="feature-tab-sub">Your week in songs</span>
+              </span>
+              <span class="feature-tab-state">In progress</span>
+            </button>
+            <button class="feature-tab" type="button" role="tab" aria-selected="false" data-feature="twin">
+              <span class="feature-tab-main">
+                <span class="feature-tab-title">Live Twin</span>
+                <span class="feature-tab-sub">In sync with a friend</span>
+              </span>
+              <span class="feature-tab-state">Upcoming</span>
+            </button>
+          </div>
+
+          <div class="roadmap-stage reveal" data-reveal="right">
+            <!-- ULTRA-REFINED MAGNETIC ALBUM CONSTELLATION -->
+            <div class="constellation-shell" id="socialMapShell" aria-label="Interactive Jeli magnetic album constellation">
+              <div class="constellation-field" aria-hidden="true"></div>
+              <svg class="constellation-svg" id="constellationSvg" viewBox="0 0 640 424" preserveAspectRatio="none" aria-hidden="true">
+                <defs>
+                  <linearGradient id="silkCyan" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#89F7FF" stop-opacity="0.16" />
+                    <stop offset="50%" stop-color="#89F7FF" stop-opacity="0.62" />
+                    <stop offset="100%" stop-color="#0035E8" stop-opacity="0.28" />
+                  </linearGradient>
+                  <linearGradient id="silkLime" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#DCFF32" stop-opacity="0.94" />
+                    <stop offset="52%" stop-color="#89F7FF" stop-opacity="0.72" />
+                    <stop offset="100%" stop-color="#0035E8" stop-opacity="0.34" />
+                  </linearGradient>
+                  <radialGradient id="focusAura" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stop-color="#0035E8" stop-opacity="0.46" />
+                    <stop offset="52%" stop-color="#89F7FF" stop-opacity="0.14" />
+                    <stop offset="100%" stop-color="#0035E8" stop-opacity="0" />
+                  </radialGradient>
+                </defs>
+                <g id="constellationGuides"></g>
+                <circle id="focusAuraCircle" cx="320" cy="186" r="118" fill="url(#focusAura)"></circle>
+                <g id="silkEdges"></g>
+                <g id="silkGlints"></g>
+              </svg>
+
+              <!-- 7 REAL ALBUM SLEEVES CHOREOGRAPHED BY JS -->
+              <div id="constellationSleeves"></div>
+
+              <div class="map-hud">
+                <span class="map-status-pill" id="mapStatusPill"><b>7 linked</b> · tap any sleeve</span>
+                <button class="map-replay-btn" type="button" id="mapReplayBtn">Toggle pull</button>
+              </div>
+            </div>
+
+            <!-- LEAN CAPTION BELOW CONSTELLATION — COPY-SLOT[V-mode-caption]: heading + 1 short sentence -->
+            <div class="stage-meta-box">
+              <h3 class="stage-heading" id="stageHeading">Where did your song go?</h3>
+              <p class="stage-desc" id="stageDesc">Trace each save back to the friend who started it all.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACT VI: FULL-BLEED ICE CYAN (#89F7FF · 08 HALO) INVITE-ONLY BETA FINALE -->
+    <section class="band-halo" id="access">
+      <div class="wrap halo-grid">
+        <div class="reveal" data-reveal="left">
+          <h2 class="section-h2">Come listen.</h2>
+          <p class="prose">Private beta · Mobile web · Taiwan first</p>
+        </div>
+
+        <div class="access-panel reveal" data-reveal="right">
+          <div class="email-row">
+            <a class="email-display" href="mailto:team@usejeli.com">team@usejeli.com</a>
+            <button class="copy-btn" type="button" id="copyEmail">Copy</button>
+          </div>
+
+          <div>
+            <a class="primary-cta" href="mailto:team@usejeli.com?subject=Jeli%20Early%20Access">
+              <span>Request Early Access</span>
+              <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M3.5 8H12.5M12.5 8L8.5 4M12.5 8L8.5 12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </a>
+          </div>
+
+          <div class="beta-row">
+            <span class="beta-note">Already have an invite code?</span>
+            <a class="beta-link" href="https://melodyxyz.vercel.app" target="_blank" rel="noopener">
+              <span>Open Beta App</span>
+              <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M3.5 8H12.5M12.5 8L8.5 4M12.5 8L8.5 12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <a class="footer-logo" href="#top" aria-label="Jeli home">
+        <img id="footerLogoImg" src="assets/jeli-horizontal.svg" alt="Jeli" width="82" height="30" />
+      </a>
+      <div class="footer-links">
+        <span>&copy; 2026 Jeli</span>
+        <a href="mailto:team@usejeli.com">team@usejeli.com</a>
+        <a href="https://melodyxyz.vercel.app" target="_blank" rel="noopener">Beta App</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!prefersReduced) {
+        document.documentElement.classList.add('js-ready');
+      }
+
+      /* ------------------------------------------------------------------
+         0. DOT-MATRIX PARTICLE DAY / NIGHT SWITCH (INTERRUPTIBLE CANVAS 2D)
+            Night (left): White/Ice-Cyan crescent + 2 stars + Electric Blue glow
+            Day  (right): Deep-Ink sun + 8 rays + sunlit Acid Lime/Cyan glow
+         ------------------------------------------------------------------ */
+      var themeToggle = document.getElementById('themeToggle');
+      var dnCanvas = document.getElementById('dnCanvas');
+      var dnCtx = dnCanvas ? dnCanvas.getContext('2d') : null;
+      var heroLogoImg = document.getElementById('heroLogoImg');
+      var navLogoImg = document.getElementById('navLogoImg');
+      var footerLogoImg = document.getElementById('footerLogoImg');
+      var themeColorMeta = document.querySelector('meta[name="theme-color"]');
+
+      /* Custom 12x12 dot-matrix bitmaps (1 = dot) */
+      var MOON_GRID = [
+        '....111...1.',
+        '..11111.....',
+        '.1111....1..',
+        '.111........',
+        '111.........',
+        '111.........',
+        '111.........',
+        '.111........',
+        '.1111.......',
+        '..11111.....',
+        '....1111....',
+        '............'
+      ];
+
+      var SUN_GRID = [
+        '.....11.....',
+        '.1...11...1.',
+        '..1......1..',
+        '....1111....',
+        '...111111...',
+        '11.111111.11',
+        '11.111111.11',
+        '...111111...',
+        '....1111....',
+        '..1......1..',
+        '.1...11...1.',
+        '.....11.....'
+      ];
+
+      function parseBitmap(grid) {
+        var pts = [];
+        var step = 1.05;
+        var half = (grid.length - 1) / 2;
+        for (var r = 0; r < grid.length; r++) {
+          for (var c = 0; c < grid[r].length; c++) {
+            if (grid[r][c] === '1') {
+              pts.push({
+                x: (c - half) * step,
+                y: (r - half) * step
+              });
+            }
+          }
+        }
+        return pts;
+      }
+
+      var moonPts = parseBitmap(MOON_GRID);
+      var sunPts = parseBitmap(SUN_GRID);
+      var particleCount = Math.max(moonPts.length, sunPts.length);
+
+      /* Build persistent particle pool for seamless interruptible reversal */
+      var particles = [];
+      for (var pi = 0; pi < particleCount; pi++) {
+        var sp = sunPts[pi % sunPts.length];
+        particles.push({
+          x: sp.x, y: sp.y, a: pi < sunPts.length ? 1 : 0,
+          sx: sp.x, sy: sp.y, sa: pi < sunPts.length ? 1 : 0,
+          tx: sp.x, ty: sp.y, ta: pi < sunPts.length ? 1 : 0,
+          ox: 0, oy: 0
+        });
+      }
+
+      var currentMode = 'light'; /* 'light' (day, right) | 'dark' (night, left) */
+      var dnAnimId = null;
+      var dnStartTs = 0;
+      var dnDuration = 760;
+      var pressTimer = null;
+      var settleTimer = null;
+
+      /* Ease-out-back for crisp particle convergence overshoot (~1.05) */
+      function easeOutBack(t) {
+        var c1 = 1.45;
+        var c3 = c1 + 1;
+        return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2);
+      }
+
+      function easeOutCubic(t) {
+        return 1 - Math.pow(1 - t, 3);
+      }
+
+      function drawParticles(tNorm, toDark) {
+        if (!dnCtx) return;
+        var dpr = Math.min(3, window.devicePixelRatio || 2);
+        var cssSize = 44;
+        if (dnCanvas.width !== cssSize * dpr) {
+          dnCanvas.width = cssSize * dpr;
+          dnCanvas.height = cssSize * dpr;
+        }
+        dnCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        dnCtx.clearRect(0, 0, cssSize, cssSize);
+
+        var cx = cssSize / 2;
+        var cy = cssSize / 2;
+
+        /* Blend dot color cleanly between Deep Ink (Day) and Pure White/Ice Cyan (Night) */
+        var colorProgress = toDark ? tNorm : (1 - tNorm);
+        var rCol = Math.round(13 + (244 - 13) * colorProgress);
+        var gCol = Math.round(21 + (250 - 21) * colorProgress);
+        var bCol = Math.round(41 + (255 - 41) * colorProgress);
+        var dotR = 0.52;
+
+        for (var i = 0; i < particles.length; i++) {
+          var pt = particles[i];
+          if (pt.a <= 0.02) continue;
+          dnCtx.fillStyle = 'rgba(' + rCol + ',' + gCol + ',' + bCol + ',' + pt.a.toFixed(3) + ')';
+          dnCtx.beginPath();
+          dnCtx.arc(cx + pt.x, cy + pt.y, dotR, 0, Math.PI * 2);
+          dnCtx.fill();
+        }
+      }
+
+      function retargetParticles(toDark, instant) {
+        var targetList = toDark ? moonPts : sunPts;
+        for (var i = 0; i < particles.length; i++) {
+          var p = particles[i];
+          /* Snapshot live on-screen position for interruptible mid-flight reversal */
+          p.sx = p.x;
+          p.sy = p.y;
+          p.sa = p.a;
+
+          if (i < targetList.length) {
+            p.tx = targetList[i].x;
+            p.ty = targetList[i].y;
+            p.ta = 1;
+          } else {
+            var wrap = targetList[i % targetList.length];
+            p.tx = wrap.x;
+            p.ty = wrap.y;
+            p.ta = 0;
+          }
+
+          /* Random radial stardust scatter vector scaled cleanly to petite circular switch */
+          var angle = Math.random() * Math.PI * 2;
+          var mag = 4.5 + Math.random() * 7;
+          p.ox = Math.cos(angle) * mag;
+          p.oy = Math.sin(angle) * mag;
+
+          if (instant) {
+            p.x = p.tx;
+            p.y = p.ty;
+            p.a = p.ta;
+          }
+        }
+
+        if (instant) {
+          cancelAnimationFrame(dnAnimId);
+          drawParticles(1, toDark);
+          return;
+        }
+
+        cancelAnimationFrame(dnAnimId);
+        dnStartTs = 0;
+        var dur = prefersReduced ? 150 : dnDuration;
+
+        function step(ts) {
+          if (!dnStartTs) dnStartTs = ts;
+          var raw = Math.min(1, (ts - dnStartTs) / dur);
+
+          for (var i = 0; i < particles.length; i++) {
+            var p = particles[i];
+            if (prefersReduced) {
+              /* Reduced motion: 150ms crossfade, zero scatter */
+              p.x = p.tx;
+              p.y = p.ty;
+              p.a = p.sa + (p.ta - p.sa) * raw;
+            } else {
+              /* 0..0.48 scatter into stardust, 0.48..1.0 converge with overshoot */
+              var moveE = raw < 0.48 ? easeOutCubic(raw / 0.48) * 0.45 : 0.45 + easeOutBack((raw - 0.48) / 0.52) * 0.55;
+              var scatter = Math.sin(raw * Math.PI);
+              p.x = p.sx + (p.tx - p.sx) * moveE + p.ox * scatter;
+              p.y = p.sy + (p.ty - p.sy) * moveE + p.oy * scatter;
+              var baseA = p.sa + (p.ta - p.sa) * raw;
+              p.a = Math.max(0, Math.min(1, baseA * (1 - 0.52 * scatter)));
+            }
+          }
+
+          drawParticles(raw, toDark);
+          if (raw < 1) {
+            dnAnimId = requestAnimationFrame(step);
+          } else {
+            dnAnimId = null;
+          }
+        }
+
+        dnAnimId = requestAnimationFrame(step);
+      }
+
+      function applyTheme(mode, animate) {
+        var isDark = mode === 'dark';
+        currentMode = isDark ? 'dark' : 'light';
+        clearTimeout(pressTimer);
+        clearTimeout(settleTimer);
+        themeToggle.classList.remove('is-pressing', 'is-settling');
+
+        function commitThemeDOM() {
+          document.documentElement.setAttribute('data-theme', currentMode);
+          themeToggle.setAttribute('aria-checked', isDark ? 'false' : 'true');
+          themeToggle.setAttribute('aria-label', isDark ? 'Switch to day mode' : 'Switch to night mode');
+
+          /* Official unmodified Jeli Halo v2.0.0 SVGs: 08 Electric Blue on light, 08R Ice Cyan on OLED dark */
+          heroLogoImg.src = isDark ? 'assets/jeli-horizontal-cyan.svg' : 'assets/jeli-horizontal-blue.svg';
+          navLogoImg.src = isDark ? 'assets/jeli-horizontal-cyan.svg' : 'assets/jeli-horizontal-blue.svg';
+          footerLogoImg.src = isDark ? 'assets/jeli-horizontal-cyan.svg' : 'assets/jeli-horizontal.svg';
+          if (themeColorMeta) themeColorMeta.setAttribute('content', isDark ? '#0A0B0E' : '#F4F7FB');
+        }
+
+        if (!animate || prefersReduced) {
+          commitThemeDOM();
+          retargetParticles(isDark, !animate);
+          return;
+        }
+
+        /* 0-80ms tactile press-down before thumb slides & stardust scatters */
+        themeToggle.classList.add('is-pressing');
+        retargetParticles(isDark, false);
+
+        pressTimer = setTimeout(function () {
+          themeToggle.classList.remove('is-pressing');
+          commitThemeDOM();
+          settleTimer = setTimeout(function () {
+            themeToggle.classList.add('is-settling');
+            settleTimer = setTimeout(function () {
+              themeToggle.classList.remove('is-settling');
+            }, 240);
+          }, 560);
+        }, 70);
+      }
+
+      /* Initial paint */
+      var initMode = 'light';
+      try {
+        if (localStorage.getItem('jeli-theme') === 'dark') initMode = 'dark';
+      } catch (e) {}
+      applyTheme(initMode, false);
+
+      themeToggle.addEventListener('click', function () {
+        var next = currentMode === 'dark' ? 'light' : 'dark';
+        applyTheme(next, true);
+        try { localStorage.setItem('jeli-theme', next); } catch (e) {}
+      });
+
+      /* ------------------------------------------------------------------
+         SPRING HELPERS: MICRO-SPARK BURST + ODOMETER TICK (WAAPI)
+         ------------------------------------------------------------------ */
+      function popSpring(el) {
+        if (prefersReduced || !el || !el.animate) return;
+        el.animate(
+          [
+            { transform: 'scale(0.86)' },
+            { transform: 'scale(1.16)', offset: 0.52 },
+            { transform: 'scale(1)' }
+          ],
+          { duration: 320, easing: 'cubic-bezier(0.23, 1, 0.32, 1)' }
+        );
+      }
+
+      function tickCounter(el) {
+        if (prefersReduced || !el || !el.animate) return;
+        el.animate(
+          [
+            { transform: 'translateY(-6px)', opacity: 0.45 },
+            { transform: 'translateY(1px)', opacity: 1, offset: 0.7 },
+            { transform: 'translateY(0)', opacity: 1 }
+          ],
+          { duration: 260, easing: 'cubic-bezier(0.23, 1, 0.32, 1)' }
+        );
+      }
+
+      function emitAcidSparks(originEl) {
+        if (prefersReduced || !originEl) return;
+        var rect = originEl.getBoundingClientRect();
+        var cx = rect.left + rect.width * 0.5;
+        var cy = rect.top + rect.height * 0.5;
+        var angles = [-52, 32, 138, 224];
+        angles.forEach(function (deg) {
+          var dot = document.createElement('span');
+          dot.className = 'spark-burst-dot';
+          dot.style.left = (cx - 3) + 'px';
+          dot.style.top = (cy - 3) + 'px';
+          document.body.appendChild(dot);
+          var rad = (deg * Math.PI) / 180;
+          var dist = 24;
+          var tx = Math.cos(rad) * dist;
+          var ty = Math.sin(rad) * dist;
+          var anim = dot.animate(
+            [
+              { transform: 'translate3d(0,0,0) scale(1)', opacity: 1 },
+              { transform: 'translate3d(' + tx.toFixed(1) + 'px,' + ty.toFixed(1) + 'px,0) scale(0.2)', opacity: 0 }
+            ],
+            { duration: 360, easing: 'cubic-bezier(0.23, 1, 0.32, 1)' }
+          );
+          anim.onfinish = function () { dot.remove(); };
+        });
+      }
+
+      /* ------------------------------------------------------------------
+         1. REAL ALBUM ART CATALOG (iTUNES / APPLE MUSIC VERIFIED COVERS)
+         ------------------------------------------------------------------ */
+      var ART = {
+        jinji: 'https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/11/d8/2a/11d82a9a-af9c-4aba-3f3d-f2443cb7f8c8/5021732418715.jpg/600x600bb.jpg',
+        blonde: 'https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/bb/45/68/bb4568f3-68cd-619d-fbcb-4e179916545d/BlondCover-Final.jpg/600x600bb.jpg',
+        hyukoh: 'https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/20/de/43/20de43fe-733e-3734-cab9-7bd787411260/Cover_HYUKOH_23.jpg/600x600bb.jpg',
+        oncle: 'https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/50/c6/94/50c694d6-36cd-8808-5da3-d677b7726b6c/artwork.jpg/600x600bb.jpg',
+        deca: 'https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/9f/d1/60/9fd160c7-a7c6-8142-8f61-f2427554c780/193017004519.jpg/600x600bb.jpg',
+        freudian: 'https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/b6/cd/1a/b6cd1a5b-83af-a1e2-0ad7-ea530fcf2522/859722261219.jpg/600x600bb.jpg',
+        loverboy: 'https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/e3/35/66/e335669b-7018-206a-3f96-739274d322f2/cover.jpg/600x600bb.jpg',
+        lamp: 'https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/96/34/bd/9634bd06-4484-3792-ce1b-a64a96710d22/4521640105079_cover.jpg/600x600bb.jpg',
+        salad: 'https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/e0/04/eb/e004eb2b-754f-4a76-9ecc-87d4eea2a327/cover.jpg/600x600bb.jpg',
+        wubai: 'https://is1-ssl.mzstatic.com/image/thumb/Music118/v4/de/ee/ce/deeeceea-42eb-5ca9-dde9-1cbcbd3fba91/RDSM042-2_Cover3000.jpg/600x600bb.jpg',
+        jorja: 'https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/08/a8/09/08a80958-0a17-03cb-a34b-f7315f452621/191773578589.jpg/600x600bb.jpg',
+        bialy: 'https://is1-ssl.mzstatic.com/image/thumb/Music112/v4/d1/b4/06/d1b40650-bc08-0567-878a-8a368a5a23f1/PCCA_06166_A.jpg/600x600bb.jpg',
+        crumb: 'https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/a0/b1/28/a0b128b5-4340-4f10-da1a-4d32f434557e/cover.jpg/600x600bb.jpg',
+        dijon: 'https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/f3/c8/3e/f3c83e4f-8b8a-0038-ceca-094b969b67ab/093624878216.jpg/600x600bb.jpg',
+        faye: 'https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/79/85/4e/79854e3b-cdc6-104a-eb43-39f0b04d8a64/dj.vnuqzcui.jpg/600x600bb.jpg',
+        egg: 'https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/2c/2b/1c/2c2b1c8c-bbf1-9821-2784-a058b96f13d2/5054197967450.jpg/600x600bb.jpg',
+        internet: 'https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/a7/9a/2d/a79a2dda-d97d-4225-bd7c-6a8b80715a01/886447110089.jpg/600x600bb.jpg',
+        yogee: 'https://is1-ssl.mzstatic.com/image/thumb/Music123/v4/8b/17/10/8b17107c-6d64-1872-e16f-60e00b65b17d/VICL-65136.jpg/600x600bb.jpg'
+      };
+
+      var SEEDS = [
+        {
+          title: 'My Jinji',
+          artist: 'Sunset Rollercoaster',
+          art: ART.jinji,
+          standard: [
+            { id: 's0a', title: 'TOMBOY', artist: 'HYUKOH', art: ART.hyukoh },
+            { id: 's0b', title: 'Go Slow', artist: 'deca joins', art: ART.deca },
+            { id: 's0c', title: 'Lover Boy', artist: 'Phum Viphurit', art: ART.loverboy },
+            { id: 's0d', title: 'Upon You', artist: 'BIALYSTOCKS', art: ART.bialy },
+            { id: 's0e', title: 'For Lovers', artist: 'Lamp', art: ART.lamp }
+          ],
+          niche: [
+            { id: 's0n1', title: 'Blueharlem', artist: 'Yogee New Waves', art: ART.yogee },
+            { id: 's0n2', title: 'For Lovers', artist: 'Lamp', art: ART.lamp },
+            { id: 's0n3', title: 'Locket', artist: 'Crumb', art: ART.crumb },
+            { id: 's0n4', title: 'Oncle Jazz', artist: 'Men I Trust', art: ART.oncle },
+            { id: 's0n5', title: 'Kingston', artist: 'Faye Webster', art: ART.faye }
+          ]
+        },
+        {
+          title: 'Blonde',
+          artist: 'Frank Ocean',
+          art: ART.blonde,
+          standard: [
+            { id: 's1a', title: 'Get You', artist: 'Daniel Caesar', art: ART.freudian },
+            { id: 's1b', title: 'On My Mind', artist: 'Jorja Smith', art: ART.jorja },
+            { id: 's1c', title: 'Hold On', artist: 'The Internet', art: ART.internet },
+            { id: 's1d', title: "Big Mike's", artist: 'Dijon', art: ART.dijon },
+            { id: 's1e', title: 'Kingston', artist: 'Faye Webster', art: ART.faye }
+          ],
+          niche: [
+            { id: 's1n1', title: "Big Mike's", artist: 'Dijon', art: ART.dijon },
+            { id: 's1n2', title: 'Hold On', artist: 'The Internet', art: ART.internet },
+            { id: 's1n3', title: 'Locket', artist: 'Crumb', art: ART.crumb },
+            { id: 's1n4', title: 'Salad Days', artist: 'Mac DeMarco', art: ART.salad },
+            { id: 's1n5', title: 'Oncle Jazz', artist: 'Men I Trust', art: ART.oncle }
+          ]
+        },
+        {
+          title: 'Last Dance',
+          artist: 'Wu Bai & China Blue',
+          art: ART.wubai,
+          standard: [
+            { id: 's2a', title: 'Waves Wandering', artist: 'EggPlantEgg', art: ART.egg },
+            { id: 's2b', title: 'Go Slow', artist: 'deca joins', art: ART.deca },
+            { id: 's2c', title: 'My Jinji', artist: 'Sunset Rollercoaster', art: ART.jinji },
+            { id: 's2d', title: 'TOMBOY', artist: 'HYUKOH', art: ART.hyukoh },
+            { id: 's2e', title: 'Salad Days', artist: 'Mac DeMarco', art: ART.salad }
+          ],
+          niche: [
+            { id: 's2n1', title: 'Upon You', artist: 'BIALYSTOCKS', art: ART.bialy },
+            { id: 's2n2', title: 'Blueharlem', artist: 'Yogee New Waves', art: ART.yogee },
+            { id: 's2n3', title: 'Waves Wandering', artist: 'EggPlantEgg', art: ART.egg },
+            { id: 's2n4', title: 'For Lovers', artist: 'Lamp', art: ART.lamp },
+            { id: 's2n5', title: 'Lover Boy', artist: 'Phum Viphurit', art: ART.loverboy }
+          ]
+        }
+      ];
+
+      /* ------------------------------------------------------------------
+         2. SCROLL-DRIVEN CHOREOGRAPHY (ORBITING SLEEVES, PEEKING MASCOTS, REVEALS)
+         ------------------------------------------------------------------ */
+      var header = document.getElementById('siteHeader');
+      var heroSection = document.getElementById('heroSection');
+      var heroCore = document.getElementById('heroCore');
+      var heroCornerMascot = document.getElementById('heroCornerMascot');
+      var orbitEls = [].slice.call(document.querySelectorAll('.orbit-sleeve'));
+      var peekBSvg = document.getElementById('peekBSvg');
+      var discoverSection = document.getElementById('discover');
+
+      /* IntersectionObserver for directional layout reveals */
+      var revealEls = [].slice.call(document.querySelectorAll('.reveal'));
+      if (!prefersReduced && 'IntersectionObserver' in window) {
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-in');
+              io.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+        revealEls.forEach(function (el) {
+          var r = el.getBoundingClientRect();
+          if (r.top < window.innerHeight * 0.95) {
+            el.classList.add('is-in');
+          } else {
+            io.observe(el);
+          }
+        });
+      } else {
+        revealEls.forEach(function (el) { el.classList.add('is-in'); });
+      }
+
+      /* Real 2nd-order Spring Physics Engine for Hero Orbiting Album Covers */
+      var mouseX = 0;
+      var mouseY = 0;
+      var springRunning = false;
+      var lastSpringTs = 0;
+
+      var orbitSprings = orbitEls.map(function (el, idx) {
+        var parts = el.getAttribute('data-orbit').split(',').map(Number);
+        return {
+          el: el,
+          ox: parts[0],
+          oy: parts[1],
+          baseRot: parts[2],
+          stiffness: 115 - idx * 8,
+          damping: 16.5,
+          x: 0, vx: 0,
+          y: 0, vy: 0,
+          r: parts[2], vr: 0
+        };
+      });
+
+      function stepSpringValue(val, vel, target, k, d, dt) {
+        var acc = (target - val) * k - vel * d;
+        vel += acc * dt;
+        val += vel * dt;
+        return [val, vel];
+      }
+
+      function applyScrollLayout() {
+        var sy = window.scrollY;
+        header.classList.toggle('is-scrolled', sy > 180);
+        if (prefersReduced) return;
+
+        var heroH = heroSection.offsetHeight || 720;
+        var p = Math.max(0, Math.min(1, sy / (heroH * 0.85)));
+
+        heroCore.style.transform = 'translate3d(0,' + (p * -34).toFixed(1) + 'px,0) scale(' + (1 - p * 0.05).toFixed(4) + ')';
+        heroCore.style.opacity = String(Math.max(0.25, 1 - p * 0.72).toFixed(3));
+
+        if (heroCornerMascot) {
+          heroCornerMascot.style.transform = 'translate3d(0,' + (24 - p * 36).toFixed(1) + 'px,0)';
+        }
+
+        var dr = discoverSection.getBoundingClientRect();
+        var dp = Math.max(0, Math.min(1, 1 - (dr.top / window.innerHeight)));
+        if (peekBSvg && !peekBSvg.classList.contains('is-happy')) {
+          var riseY = (1 - dp) * 44;
+          peekBSvg.style.transform = 'translate3d(0,' + riseY.toFixed(1) + 'px,0)';
+        }
+      }
+
+      function runOrbitSprings(ts) {
+        if (!lastSpringTs) lastSpringTs = ts;
+        var dt = Math.min(0.032, (ts - lastSpringTs) / 1000);
+        lastSpringTs = ts;
+
+        var sy = window.scrollY;
+        var heroH = heroSection.offsetHeight || 720;
+        var p = Math.max(0, Math.min(1, sy / (heroH * 0.85)));
+        var stillMoving = false;
+
+        orbitSprings.forEach(function (s) {
+          var tx = s.ox * (p * 94 + mouseX * 18);
+          var ty = s.oy * (p * 74 + mouseY * 15);
+          var tr = s.baseRot + s.ox * (p * 12 + mouseX * 3.5);
+
+          var rx = stepSpringValue(s.x, s.vx, tx, s.stiffness, s.damping, dt);
+          var ry = stepSpringValue(s.y, s.vy, ty, s.stiffness, s.damping, dt);
+          var rr = stepSpringValue(s.r, s.vr, tr, s.stiffness, s.damping, dt);
+
+          s.x = rx[0]; s.vx = rx[1];
+          s.y = ry[0]; s.vy = ry[1];
+          s.r = rr[0]; s.vr = rr[1];
+
+          s.el.style.transform = 'translate3d(' + s.x.toFixed(2) + 'px,' + s.y.toFixed(2) + 'px,0) rotate(' + s.r.toFixed(2) + 'deg)';
+
+          if (
+            Math.abs(tx - s.x) > 0.08 || Math.abs(s.vx) > 0.08 ||
+            Math.abs(ty - s.y) > 0.08 || Math.abs(s.vy) > 0.08 ||
+            Math.abs(tr - s.r) > 0.04 || Math.abs(s.vr) > 0.04
+          ) {
+            stillMoving = true;
+          }
+        });
+
+        if (stillMoving) {
+          requestAnimationFrame(runOrbitSprings);
+        } else {
+          springRunning = false;
+          lastSpringTs = 0;
+        }
+      }
+
+      function wakeSprings() {
+        applyScrollLayout();
+        if (prefersReduced) return;
+        if (!springRunning) {
+          springRunning = true;
+          lastSpringTs = 0;
+          requestAnimationFrame(runOrbitSprings);
+        }
+      }
+
+      window.addEventListener('scroll', wakeSprings, { passive: true });
+      window.addEventListener('pointermove', function (e) {
+        if (prefersReduced) return;
+        mouseX = (e.clientX / window.innerWidth - 0.5) * 2;
+        mouseY = (e.clientY / window.innerHeight - 0.5) * 2;
+        wakeSprings();
+      }, { passive: true });
+
+      /* Set initial base rotations cleanly without waiting */
+      orbitSprings.forEach(function (s) {
+        s.el.style.transform = 'translate3d(0px,0px,0) rotate(' + s.baseRot + 'deg)';
+      });
+      applyScrollLayout();
+
+      /* Clicking any floating hero cover scrolls smoothly to Discovery */
+      orbitEls.forEach(function (el, idx) {
+        el.addEventListener('click', function () {
+          activeSeedIdx = idx % SEEDS.length;
+          renderPicks(true);
+          discoverSection.scrollIntoView({ behavior: prefersReduced ? 'auto' : 'smooth' });
+        });
+      });
+
+      /* ------------------------------------------------------------------
+         3. LIVE DISCOVERY BENCH + REAL ALBUM COVERS + LIVE SHELF SYNC
+         ------------------------------------------------------------------ */
+      var activeSeedIdx = 0;
+      var nicheMode = false;
+      var dismissedIds = {};
+      var lastDismissed = null;
+      var activeCoverStyle = 'collage';
+
+      var shelfTracks = [
+        { id: 's0a', title: 'TOMBOY', artist: 'HYUKOH', art: ART.hyukoh, via: '' },
+        { id: 's0b', title: 'Go Slow', artist: 'deca joins', art: ART.deca, via: '@mina' },
+        { id: 's1a', title: 'Get You', artist: 'Daniel Caesar', art: ART.freudian, via: '' },
+        { id: 's0e', title: 'For Lovers', artist: 'Lamp', art: ART.lamp, via: '' }
+      ];
+
+      var seedThumb = document.getElementById('seedThumb');
+      var seedBtns = [].slice.call(document.querySelectorAll('.seed-seg-btn'));
+      var seedArt = document.getElementById('seedArt');
+      var seedVinyl = document.getElementById('seedVinyl');
+      var seedHeroWrap = document.getElementById('seedHeroWrap');
+      var seedSong = document.getElementById('seedSong');
+      var seedArtist = document.getElementById('seedArtist');
+      var seedModeLabel = document.getElementById('seedModeLabel');
+      var nicheToggle = document.getElementById('nicheToggle');
+      var nicheLabel = document.getElementById('nicheLabel');
+      var flowArrow = document.getElementById('flowArrow');
+      var eyesPeekB = document.getElementById('eyesPeekB');
+      var keptCounter = document.getElementById('keptCounter');
+      var trackList = document.getElementById('trackList');
+      var undoStrip = document.getElementById('undoStrip');
+      var undoLabel = document.getElementById('undoLabel');
+      var undoBtn = document.getElementById('undoBtn');
+
+      function blinkEyes(el) {
+        if (prefersReduced || !el) return;
+        el.classList.add('is-blinking');
+        setTimeout(function () { el.classList.remove('is-blinking'); }, 120);
+      }
+
+      function cheerPeekB() {
+        if (peekBSvg) {
+          peekBSvg.classList.add('is-happy');
+          blinkEyes(eyesPeekB);
+          setTimeout(function () { peekBSvg.classList.remove('is-happy'); }, 360);
+        }
+        if (flowArrow) {
+          flowArrow.classList.add('is-pulsing');
+          setTimeout(function () { flowArrow.classList.remove('is-pulsing'); }, 260);
+        }
+      }
+
+      function isTrackKept(id) {
+        return shelfTracks.some(function (t) { return t.id === id; });
+      }
+
+      function currentPicks() {
+        var seed = SEEDS[activeSeedIdx];
+        var list = nicheMode ? seed.niche : seed.standard;
+        return list.filter(function (t) { return !dismissedIds[t.id]; });
+      }
+
+      function animateSeedSwap() {
+        if (prefersReduced) return;
+        if (seedArt && seedArt.animate) {
+          seedArt.animate(
+            [
+              { transform: 'scale(0.92) rotate(-4deg) translateY(8px)', opacity: 0.72 },
+              { transform: 'scale(1.025) rotate(1deg) translateY(-2px)', opacity: 1, offset: 0.62 },
+              { transform: 'scale(1) rotate(0deg) translateY(0)', opacity: 1 }
+            ],
+            { duration: 420, easing: 'cubic-bezier(0.23, 1, 0.32, 1)' }
+          );
+        }
+        if (seedVinyl && seedVinyl.animate) {
+          seedVinyl.animate(
+            [
+              { transform: 'translateX(0px) rotate(0deg)' },
+              { transform: 'translateX(28px) rotate(36deg)', offset: 0.45 },
+              { transform: 'translateX(0px) rotate(0deg)' }
+            ],
+            { duration: 480, easing: 'cubic-bezier(0.23, 1, 0.32, 1)' }
+          );
+        }
+      }
+
+      function renderPicks(animate) {
+        var seed = SEEDS[activeSeedIdx];
+        var picks = currentPicks();
+
+        seedThumb.style.transform = 'translateX(' + (activeSeedIdx * 100) + '%)';
+        seedBtns.forEach(function (b, i) { b.setAttribute('aria-selected', i === activeSeedIdx ? 'true' : 'false'); });
+        seedArt.src = seed.art;
+        seedSong.textContent = seed.title;
+        seedArtist.textContent = seed.artist;
+        seedModeLabel.textContent = nicheMode ? '5 deeper cuts' : '5 curated picks';
+        if (animate) animateSeedSwap();
+
+        trackList.innerHTML = '';
+
+        picks.forEach(function (track, idx) {
+          var wrap = document.createElement('li');
+          wrap.className = 'track-wrap';
+          var kept = isTrackKept(track.id);
+
+          wrap.innerHTML =
+            '<div class="track-swipe-bg" aria-hidden="true">Skip</div>' +
+            '<div class="track-row' + (animate && !prefersReduced ? ' is-entering' : '') + '">' +
+              '<span class="track-num tnum">' + (idx + 1) + '</span>' +
+              '<button class="track-art-wrap" type="button" data-action="keep" aria-label="Keep ' + track.title + '">' +
+                '<img class="track-art" src="' + track.art + '" alt="' + track.title + '" width="64" height="64" />' +
+                '<span class="track-art-hover" aria-hidden="true"><span class="track-art-pill">' + (kept ? 'Kept ✓' : '+ Keep') + '</span></span>' +
+              '</button>' +
+              '<div class="track-info">' +
+                '<div class="track-name">' + track.title + '</div>' +
+                '<div class="track-artist">' + track.artist + '</div>' +
+              '</div>' +
+              '<div class="track-btns">' +
+                '<button class="icon-btn' + (kept ? ' is-kept' : '') + '" type="button" data-action="keep" aria-pressed="' + (kept ? 'true' : 'false') + '" aria-label="Keep ' + track.title + '">' +
+                  (kept
+                    ? '<svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3.5 8.2L6.6 11.3L12.7 5.2" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+                    : '<svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 3.5V12.5M3.5 8H12.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>') +
+                '</button>' +
+                '<button class="icon-btn" type="button" data-action="skip" aria-label="Skip ' + track.title + '">' +
+                  '<svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3.5 3.5L10.5 10.5M10.5 3.5L3.5 10.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>' +
+                '</button>' +
+              '</div>' +
+            '</div>';
+
+          var row = wrap.querySelector('.track-row');
+          var keepBtns = wrap.querySelectorAll('[data-action="keep"]');
+          var skipBtn = wrap.querySelector('[data-action="skip"]');
+
+          keepBtns.forEach(function (btn) {
+            btn.addEventListener('click', function () {
+              var adding = !isTrackKept(track.id);
+              if (!adding) {
+                shelfTracks = shelfTracks.filter(function (t) { return t.id !== track.id; });
+              } else {
+                shelfTracks.push({ id: track.id, title: track.title, artist: track.artist, art: track.art, via: '' });
+                cheerPeekB();
+                emitAcidSparks(btn);
+              }
+              renderLiveShelf();
+              tickCounter(keptCounter);
+              tickCounter(livePlMeta);
+              renderPicks(false);
+              if (adding) {
+                var newBtn = trackList.querySelectorAll('.icon-btn.is-kept');
+                newBtn.forEach(function (b) { popSpring(b); });
+              }
+            });
+          });
+
+          function doSkip() {
+            dismissedIds[track.id] = true;
+            lastDismissed = track;
+            undoLabel.textContent = 'Skipped ' + track.title;
+            undoStrip.hidden = false;
+            renderPicks(false);
+          }
+
+          skipBtn.addEventListener('click', doSkip);
+
+          /* 1:1 Pointer Left-Swipe to Skip */
+          var sx = 0, sy = 0, swiping = false, dx = 0;
+          row.addEventListener('pointerdown', function (e) {
+            if (e.target.closest('button')) return;
+            sx = e.clientX; sy = e.clientY; dx = 0; swiping = false;
+          });
+          row.addEventListener('pointermove', function (e) {
+            if (!sx) return;
+            var cdx = e.clientX - sx, cdy = e.clientY - sy;
+            if (!swiping && Math.abs(cdx) > 12 && Math.abs(cdx) > Math.abs(cdy) && cdx < 0) {
+              swiping = true;
+              row.classList.add('is-dragging');
+              row.setPointerCapture(e.pointerId);
+            }
+            if (swiping) {
+              dx = Math.min(0, Math.max(-130, cdx));
+              row.style.transform = 'translateX(' + dx + 'px)';
+            }
+          });
+          function endSwipe(e) {
+            if (swiping) {
+              row.classList.remove('is-dragging');
+              if (row.hasPointerCapture(e.pointerId)) row.releasePointerCapture(e.pointerId);
+              if (dx < -78) {
+                row.style.transform = 'translateX(-110%)';
+                row.style.opacity = '0';
+                setTimeout(doSkip, 150);
+              } else {
+                row.style.transform = '';
+              }
+            }
+            sx = 0; swiping = false;
+          }
+          row.addEventListener('pointerup', endSwipe);
+          row.addEventListener('pointercancel', endSwipe);
+
+          trackList.appendChild(wrap);
+          if (animate && !prefersReduced) {
+            setTimeout(function () { row.classList.remove('is-entering'); }, 30 + idx * 35);
+          }
+        });
+      }
+
+      seedBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var next = Number(btn.getAttribute('data-seed'));
+          if (next === activeSeedIdx) return;
+          activeSeedIdx = next;
+          renderPicks(true);
+        });
+      });
+
+      nicheToggle.addEventListener('click', function () {
+        nicheMode = !nicheMode;
+        nicheToggle.setAttribute('aria-checked', nicheMode ? 'true' : 'false');
+        nicheLabel.textContent = nicheMode ? 'Dig deeper · On' : 'Dig deeper';
+        renderPicks(true);
+        cheerPeekB();
+      });
+
+      undoBtn.addEventListener('click', function () {
+        if (!lastDismissed) return;
+        delete dismissedIds[lastDismissed.id];
+        lastDismissed = null;
+        undoStrip.hidden = true;
+        renderPicks(true);
+      });
+
+      /* ------------------------------------------------------------------
+         4. LIVE TASTE SHELF + REAL 2×2 COLLAGE & JELI COVER STUDIO (ACT III)
+         ------------------------------------------------------------------ */
+      var livePlCover = document.getElementById('livePlCover');
+      var collageThumbPreview = document.getElementById('collageThumbPreview');
+      var livePlTitle = document.getElementById('livePlTitle');
+      var livePlMeta = document.getElementById('livePlMeta');
+      var livePlList = document.getElementById('livePlList');
+      var playlistTitleInput = document.getElementById('playlistTitleInput');
+      var coverOpts = [].slice.call(document.querySelectorAll('.cover-opt'));
+      var exportStatus = document.getElementById('exportStatus');
+      var exportTimer = null;
+
+      function buildCollageHtml() {
+        var arts = shelfTracks.map(function (t) { return t.art; });
+        var fallbacks = [ART.jinji, ART.blonde, ART.oncle, ART.lamp];
+        while (arts.length < 4) arts.push(fallbacks[arts.length]);
+        return (
+          '<div class="collage-grid">' +
+            '<img src="' + arts[0] + '" alt="" />' +
+            '<img src="' + arts[1] + '" alt="" />' +
+            '<img src="' + arts[2] + '" alt="" />' +
+            '<img src="' + arts[3] + '" alt="" />' +
+          '</div>'
+        );
+      }
+
+      function renderCoverBox() {
+        collageThumbPreview.innerHTML = buildCollageHtml();
+        if (activeCoverStyle === 'collage') {
+          livePlCover.className = 'pl-cover-box';
+          livePlCover.innerHTML = buildCollageHtml();
+        } else if (activeCoverStyle === 'halo') {
+          livePlCover.className = 'pl-cover-box cover-thumb-halo is-padded';
+          livePlCover.innerHTML = '<img src="assets/jeli-symbol-blue.svg" alt="Halo cover" width="56" height="56" />';
+        } else if (activeCoverStyle === 'reverse') {
+          livePlCover.className = 'pl-cover-box cover-thumb-reverse is-padded';
+          livePlCover.innerHTML = '<img src="assets/jeli-symbol-cyan.svg" alt="Cobalt cover" width="56" height="56" />';
+        } else {
+          livePlCover.className = 'pl-cover-box cover-thumb-trio is-full';
+          livePlCover.innerHTML = '<img src="assets/jeli-trio-a.svg" alt="Trio cover" width="96" height="96" />';
+        }
+      }
+
+      function renderLiveShelf() {
+        var count = shelfTracks.length;
+        keptCounter.textContent = count === 1 ? '1 in shelf' : count + ' in shelf';
+        livePlMeta.textContent = 'Living playlist · ' + (count === 1 ? '1 track' : count + ' tracks');
+        renderCoverBox();
+
+        if (count === 0) {
+          livePlList.innerHTML = '<li class="pl-row"><span class="pl-idx">-</span><span></span><div class="pl-artist">Tap + on any pick above to fill your shelf.</div><span></span></li>';
+          return;
+        }
+
+        livePlList.innerHTML = shelfTracks.map(function (t, i) {
+          var viaHtml = t.via ? ' <span class="pl-via">· via ' + t.via + '</span>' : '';
+          return (
+            '<li class="pl-row">' +
+              '<span class="pl-idx tnum">' + (i + 1) + '</span>' +
+              '<img class="pl-art" src="' + t.art + '" alt="' + t.title + '" width="40" height="40" />' +
+              '<div style="min-width:0;">' +
+                '<div class="pl-song">' + t.title + '</div>' +
+                '<div class="pl-artist">' + t.artist + viaHtml + '</div>' +
+              '</div>' +
+              '<button class="pl-remove" type="button" data-remove-id="' + t.id + '" aria-label="Remove ' + t.title + '">' +
+                '<svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3.5 3.5L10.5 10.5M10.5 3.5L3.5 10.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>' +
+              '</button>' +
+            '</li>'
+          );
+        }).join('');
+
+        livePlList.querySelectorAll('.pl-remove').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var id = btn.getAttribute('data-remove-id');
+            shelfTracks = shelfTracks.filter(function (t) { return t.id !== id; });
+            renderLiveShelf();
+            renderPicks(false);
+          });
+        });
+      }
+
+      coverOpts.forEach(function (opt) {
+        opt.addEventListener('click', function () {
+          activeCoverStyle = opt.getAttribute('data-cover');
+          coverOpts.forEach(function (o) { o.setAttribute('aria-pressed', o === opt ? 'true' : 'false'); });
+          livePlCover.classList.add('is-popping');
+          setTimeout(function () { renderCoverBox(); }, prefersReduced ? 0 : 80);
+        });
+      });
+
+      playlistTitleInput.addEventListener('input', function () {
+        livePlTitle.textContent = playlistTitleInput.value.trim() || 'Untitled Shelf';
+      });
+
+      document.querySelectorAll('.stream-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var platform = btn.getAttribute('data-platform');
+          exportStatus.textContent = 'Ready to open in ' + platform;
+          exportStatus.classList.add('is-confirmed');
+          clearTimeout(exportTimer);
+          exportTimer = setTimeout(function () {
+            exportStatus.textContent = 'Export to your player';
+            exportStatus.classList.remove('is-confirmed');
+          }, 2000);
+        });
+      });
+
+      /* ------------------------------------------------------------------
+         5. TASTE SOCIAL FLYWHEEL: STEAL TRACK + TASTE RIPPLE + DROP (ACT IV)
+         ------------------------------------------------------------------ */
+      var STEAL_TRACKS = [
+        { id: 'st1', title: 'Oncle Jazz', artist: 'Men I Trust', art: ART.oncle, stolen: true },
+        { id: 'st2', title: 'Salad Days', artist: 'Mac DeMarco', art: ART.salad, stolen: false },
+        { id: 'st3', title: 'On My Mind', artist: 'Jorja Smith', art: ART.jorja, stolen: false }
+      ];
+
+      var stealList = document.getElementById('stealList');
+      var rippleChain = document.getElementById('rippleChain');
+      var rippleCount = document.getElementById('rippleCount');
+      var trioFrame = document.getElementById('trioFrame');
+
+      function exciteTrio() {
+        trioFrame.classList.add('is-excited');
+        blinkEyes(document.getElementById('trioEyesCyan'));
+        blinkEyes(document.getElementById('trioEyesBlue'));
+        setTimeout(function () { trioFrame.classList.remove('is-excited'); }, 400);
+      }
+
+      function renderStealList() {
+        var stolenCount = STEAL_TRACKS.filter(function (t) { return t.stolen; }).length;
+        rippleChain.textContent = stolenCount > 1 ? '@mina → You → @ken' : '@mina → You';
+        rippleCount.textContent = stolenCount === 0
+          ? 'Collect a track to spark a taste chain'
+          : (stolenCount === 1 ? '1 track collected · via @mina' : stolenCount + ' tracks collected · credit preserved');
+
+        stealList.innerHTML = STEAL_TRACKS.map(function (t, idx) {
+          return (
+            '<li class="steal-row">' +
+              '<button class="steal-art-btn" type="button" data-steal-idx="' + idx + '" aria-label="Collect ' + t.title + '">' +
+                '<img class="steal-art" src="' + t.art + '" alt="' + t.title + '" width="60" height="60" />' +
+                '<span class="steal-art-overlay" aria-hidden="true"><span class="steal-art-chip">' + (t.stolen ? 'Saved ✓' : '+ Steal') + '</span></span>' +
+              '</button>' +
+              '<div style="min-width:0;">' +
+                '<div class="steal-song">' + t.title + '</div>' +
+                '<div class="steal-artist">' + t.artist + (t.stolen ? ' <span class="steal-via">· via @mina</span>' : '') + '</div>' +
+              '</div>' +
+              '<button class="steal-btn' + (t.stolen ? ' is-stolen' : '') + '" type="button" data-steal-idx="' + idx + '" aria-pressed="' + (t.stolen ? 'true' : 'false') + '" aria-label="Collect ' + t.title + '">' +
+                (t.stolen
+                  ? '<svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3.5 8.2L6.6 11.3L12.7 5.2" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+                  : '<svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 3.5V12.5M3.5 8H12.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>') +
+              '</button>' +
+            '</li>'
+          );
+        }).join('');
+
+        stealList.querySelectorAll('[data-steal-idx]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var i = Number(btn.getAttribute('data-steal-idx'));
+            var item = STEAL_TRACKS[i];
+            item.stolen = !item.stolen;
+            if (item.stolen && !isTrackKept(item.id)) {
+              shelfTracks.push({ id: item.id, title: item.title, artist: item.artist, art: item.art, via: '@mina' });
+              emitAcidSparks(btn);
+              exciteTrio();
+            } else if (!item.stolen) {
+              shelfTracks = shelfTracks.filter(function (t) { return t.id !== item.id; });
+            }
+            renderStealList();
+            renderLiveShelf();
+            tickCounter(keptCounter);
+            tickCounter(rippleChain);
+          });
+        });
+      }
+
+      /* Drop-a-Track interactive Cue Acid Lime card */
+      var dropPending = document.getElementById('dropPending');
+      var dropPendingArt = document.getElementById('dropPendingArt');
+      var dropPendingSong = document.getElementById('dropPendingSong');
+      var dropPendingSub = document.getElementById('dropPendingSub');
+      var dropAcceptBtn = document.getElementById('dropAcceptBtn');
+      var currentDrop = { song: 'Locket', artist: 'Crumb', art: ART.crumb };
+
+      document.querySelectorAll('.drop-choice').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          currentDrop = {
+            song: btn.getAttribute('data-drop-song'),
+            artist: btn.getAttribute('data-drop-artist'),
+            art: btn.getAttribute('data-drop-art')
+          };
+          dropPendingArt.src = currentDrop.art;
+          dropPendingSong.textContent = currentDrop.song + ' · ' + currentDrop.artist;
+          dropPendingSub.textContent = 'Waiting on @mina\'s shelf · dropped by @you';
+          dropAcceptBtn.textContent = 'Accept';
+          dropAcceptBtn.disabled = false;
+          dropPending.hidden = false;
+          exciteTrio();
+        });
+      });
+
+      dropAcceptBtn.addEventListener('click', function () {
+        dropPendingSub.textContent = 'Added to Night Bus · @you dropped';
+        dropAcceptBtn.textContent = 'Saved ✓';
+        dropAcceptBtn.disabled = true;
+        exciteTrio();
+      });
+
+      /* ------------------------------------------------------------------
+         6. ULTRA-REFINED MAGNETIC ALBUM CONSTELLATION (ACT V)
+            Pixel-locked SVG coordinates + responsive scaling + 4 choreographies
+         ------------------------------------------------------------------ */
+      var featureTabs = [].slice.call(document.querySelectorAll('.feature-tab'));
+      var constellationShell = document.getElementById('socialMapShell');
+      var constellationSvg = document.getElementById('constellationSvg');
+      var constellationGuides = document.getElementById('constellationGuides');
+      var focusAuraCircle = document.getElementById('focusAuraCircle');
+      var constellationHost = document.getElementById('constellationSleeves');
+      var silkEdgesG = document.getElementById('silkEdges');
+      var silkGlintsG = document.getElementById('silkGlints');
+      var mapStatusPill = document.getElementById('mapStatusPill');
+      var mapReplayBtn = document.getElementById('mapReplayBtn');
+      var stageHeading = document.getElementById('stageHeading');
+      var stageDesc = document.getElementById('stageDesc');
+
+      var SVG_NS = 'http://www.w3.org/2000/svg';
+
+      var CONSTELLATION = [
+        { id: 'you',  who: 'You',   song: 'For Lovers', art: ART.lamp,     size: 88 },
+        { id: 'mina', who: '@mina', song: 'My Jinji',   art: ART.jinji,    size: 66 },
+        { id: 'ken',  who: '@ken',  song: 'Blonde',     art: ART.blonde,   size: 64 },
+        { id: 'lin',  who: '@lin',  song: 'Go Slow',    art: ART.deca,     size: 62 },
+        { id: 'hana', who: '@hana', song: 'Oncle Jazz', art: ART.oncle,    size: 62 },
+        { id: 'kai',  who: '@kai',  song: 'TOMBOY',     art: ART.hyukoh,   size: 56 },
+        { id: 'sora', who: '@sora', song: 'Get You',    art: ART.freudian, size: 58 }
+      ];
+
+      /* Normalized coordinates in [-1..1] relative to stage width/height for zero clipping at any screen */
+      var LAYOUTS = {
+        ripplePulled: {
+          you:  [0,     -0.02,  0],
+          mina: [-0.21, -0.22, -2.5],
+          ken:  [0.21,  -0.21,  2.5],
+          lin:  [-0.20,  0.22,  2],
+          hana: [0.20,   0.22, -2],
+          kai:  [-0.38,  0.00, -3.5],
+          sora: [0.38,  -0.02,  3.5]
+        },
+        rippleRest: {
+          you:  [0,     -0.02,  0],
+          mina: [-0.27, -0.27, -5],
+          ken:  [0.27,  -0.26,  5],
+          lin:  [-0.25,  0.27,  4.5],
+          hana: [0.25,   0.26, -4.5],
+          kai:  [-0.41,  0.02, -6],
+          sora: [0.41,  -0.03,  6]
+        },
+        finder: {
+          you:  [-0.34, -0.02,  0],
+          mina: [-0.11, -0.22, -2],
+          lin:  [-0.11,  0.20,  2],
+          ken:  [0.13,  -0.24,  2],
+          hana: [0.13,   0.22, -2],
+          kai:  [0.36,  -0.15,  3],
+          sora: [0.36,   0.15, -3]
+        },
+        zine: {
+          mina: [-0.33, -0.04,  0],
+          you:  [-0.11, -0.04,  0],
+          ken:  [0.11,  -0.04,  0],
+          hana: [0.33,  -0.04,  0],
+          lin:  [-0.22,  0.27,  3],
+          kai:  [0,      0.29, -2],
+          sora: [0.22,   0.27, -3]
+        },
+        twin: {
+          you:  [-0.18, -0.02, -2],
+          sora: [0.18,  -0.02,  2],
+          mina: [-0.37, -0.23, -5],
+          ken:  [0.37,  -0.23,  5],
+          lin:  [-0.35,  0.25,  4],
+          hana: [0.35,   0.25, -4],
+          kai:  [0,     -0.26, -2]
+        }
+      };
+
+      var SILK_PAIRS = [
+        ['you', 'mina'], ['you', 'ken'], ['you', 'lin'], ['you', 'hana'],
+        ['mina', 'kai'], ['ken', 'sora'], ['lin', 'kai'], ['hana', 'sora']
+      ];
+
+      var MODES = {
+        ripple: {
+          heading: 'Where did your song go?',
+          desc: 'Trace each save back to the friend who started it all.',
+          pill: '<b>7 linked</b> · tap any sleeve to pull focus',
+          btn: 'Toggle pull'
+        },
+        finder: {
+          heading: 'Before it caught on.',
+          desc: 'A #1 marks the first person in your circle to save the song.',
+          pill: '<b>✦ #1 First Finder</b> · 6 downstream saves',
+          btn: 'Pulse wave'
+        },
+        zine: {
+          heading: 'A Sunday night zine.',
+          desc: 'Every Sunday at 21:00, Jeli collects the songs you and your friends passed around.',
+          pill: '<b>Issue #14</b> · Sunday 21:00 pocket zine',
+          btn: 'Align issue'
+        },
+        twin: {
+          heading: 'Same song, same hour.',
+          desc: 'A quiet signal shows you which friend is listening too.',
+          pill: '<b>Live Twin</b> · You ↔ @sora spinning now',
+          btn: 'Ping twin'
+        }
+      };
+
+      var activeMapMode = 'ripple';
+      var isPulled = true;
+      var focusedId = 'you';
+      var sleeveEls = {};
+      var currentPx = {};
+      var glintRaf = null;
+      var activeGlints = [];
+      var glintTimers = [];
+      var currentPaths = [];
+      var ambientTimer = null;
+
+      function buildConstellation() {
+        constellationHost.innerHTML = '';
+        sleeveEls = {};
+
+        CONSTELLATION.forEach(function (item) {
+          var btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'c-sleeve';
+          btn.setAttribute('aria-label', item.who + ' · ' + item.song);
+          btn.innerHTML =
+            '<span class="c-vinyl-peek" aria-hidden="true"></span>' +
+            '<span class="c-art-frame">' +
+              '<img src="' + item.art + '" alt="' + item.song + '" width="' + item.size + '" height="' + item.size + '" />' +
+            '</span>' +
+            '<span class="c-tag">' + item.who + '<span class="c-tag-song"> · ' + item.song + '</span></span>';
+
+          btn.addEventListener('click', function () {
+            if (activeMapMode === 'ripple') {
+              focusedId = item.id;
+              isPulled = true;
+              applyConstellation();
+            } else {
+              renderMapMode('ripple');
+              focusedId = item.id;
+              applyConstellation();
+            }
+          });
+
+          constellationHost.appendChild(btn);
+          sleeveEls[item.id] = btn;
+        });
+      }
+
+      function clearGlints() {
+        glintTimers.forEach(clearTimeout);
+        glintTimers = [];
+        activeGlints = [];
+        silkGlintsG.innerHTML = '';
+        cancelAnimationFrame(glintRaf);
+        glintRaf = null;
+      }
+
+      function sendSilkGlint(pathEl, isCyan, delayMs, reverse) {
+        if (prefersReduced) return;
+        var t = setTimeout(function () {
+          var len = pathEl.getTotalLength();
+          if (!len) return;
+          var dot = document.createElementNS(SVG_NS, 'circle');
+          dot.setAttribute('r', '2.3');
+          dot.setAttribute('class', 'silk-glint' + (isCyan ? ' is-cyan' : ''));
+          silkGlintsG.appendChild(dot);
+          activeGlints.push({ dot: dot, path: pathEl, len: len, start: 0, dur: 980, rev: !!reverse });
+          if (!glintRaf) glintRaf = requestAnimationFrame(stepGlints);
+        }, delayMs);
+        glintTimers.push(t);
+      }
+
+      function stepGlints(ts) {
+        var keep = [];
+        activeGlints.forEach(function (g) {
+          if (!g.start) g.start = ts;
+          var p = (ts - g.start) / g.dur;
+          if (p >= 1) { g.dot.remove(); return; }
+          var dist = (g.rev ? (1 - p) : p) * g.len;
+          var pt = g.path.getPointAtLength(dist);
+          g.dot.setAttribute('cx', pt.x.toFixed(1));
+          g.dot.setAttribute('cy', pt.y.toFixed(1));
+          g.dot.setAttribute('opacity', Math.sin(p * Math.PI).toFixed(2));
+          keep.push(g);
+        });
+        activeGlints = keep;
+        if (keep.length > 0) glintRaf = requestAnimationFrame(stepGlints);
+        else glintRaf = null;
+      }
+
+      function drawGuides(W, H, cx, cy) {
+        constellationGuides.innerHTML = '';
+        var minDim = Math.min(W, H);
+
+        if (activeMapMode === 'ripple') {
+          [0.24, 0.40].forEach(function (ratio, idx) {
+            var c = document.createElementNS(SVG_NS, 'circle');
+            c.setAttribute('cx', cx.toFixed(1));
+            c.setAttribute('cy', cy.toFixed(1));
+            c.setAttribute('r', (minDim * ratio).toFixed(1));
+            c.setAttribute('class', 'orbit-guide' + (idx === 1 ? ' is-dashed' : ''));
+            constellationGuides.appendChild(c);
+          });
+        } else if (activeMapMode === 'finder') {
+          var cols = [
+            { x: cx - W * 0.34, label: '✦ #1' },
+            { x: cx - W * 0.11, label: 'WAVE 1' },
+            { x: cx + W * 0.13, label: 'WAVE 2' },
+            { x: cx + W * 0.36, label: 'WAVE 3' }
+          ];
+          cols.forEach(function (col) {
+            var ln = document.createElementNS(SVG_NS, 'line');
+            ln.setAttribute('x1', col.x.toFixed(1));
+            ln.setAttribute('y1', '26');
+            ln.setAttribute('x2', col.x.toFixed(1));
+            ln.setAttribute('y2', (H - 54).toFixed(1));
+            ln.setAttribute('class', 'mode-guide-line');
+            constellationGuides.appendChild(ln);
+
+            var tx = document.createElementNS(SVG_NS, 'text');
+            tx.setAttribute('x', col.x.toFixed(1));
+            tx.setAttribute('y', '20');
+            tx.setAttribute('class', 'mode-guide-label');
+            tx.textContent = col.label;
+            constellationGuides.appendChild(tx);
+          });
+        } else if (activeMapMode === 'zine') {
+          var hdr = document.createElementNS(SVG_NS, 'text');
+          hdr.setAttribute('x', cx.toFixed(1));
+          hdr.setAttribute('y', '26');
+          hdr.setAttribute('class', 'mode-guide-label');
+          hdr.textContent = 'SUNDAY WEEKLY ISSUE · 21:00';
+          constellationGuides.appendChild(hdr);
+
+          var rule = document.createElementNS(SVG_NS, 'line');
+          rule.setAttribute('x1', (W * 0.10).toFixed(1));
+          rule.setAttribute('y1', (cy - H * 0.04).toFixed(1));
+          rule.setAttribute('x2', (W * 0.90).toFixed(1));
+          rule.setAttribute('y2', (cy - H * 0.04).toFixed(1));
+          rule.setAttribute('class', 'mode-guide-line');
+          constellationGuides.appendChild(rule);
+        } else if (activeMapMode === 'twin') {
+          var ring = document.createElementNS(SVG_NS, 'ellipse');
+          ring.setAttribute('cx', cx.toFixed(1));
+          ring.setAttribute('cy', (cy - H * 0.03).toFixed(1));
+          ring.setAttribute('rx', (W * 0.24).toFixed(1));
+          ring.setAttribute('ry', (H * 0.22).toFixed(1));
+          ring.setAttribute('class', 'orbit-guide is-dashed');
+          constellationGuides.appendChild(ring);
+        }
+      }
+
+      function applyConstellation() {
+        clearGlints();
+        var rect = constellationShell.getBoundingClientRect();
+        var W = Math.max(280, Math.round(rect.width) || 640);
+        var H = Math.max(280, Math.round(rect.height) || 424);
+        var cx = W * 0.5;
+        var cy = H * 0.44;
+        var sizeScale = Math.max(0.56, Math.min(1, W / 620));
+
+        constellationSvg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+        drawGuides(W, H, cx, cy);
+
+        var mapKey = activeMapMode === 'ripple' ? (isPulled ? 'ripplePulled' : 'rippleRest') : activeMapMode;
+        var baseLayout = LAYOUTS[mapKey];
+
+        /* Clone normalized coords & swap clicked friend smoothly into magnetic center */
+        var norm = {};
+        Object.keys(baseLayout).forEach(function (k) { norm[k] = baseLayout[k].slice(); });
+        if (activeMapMode === 'ripple' && focusedId !== 'you' && norm[focusedId]) {
+          var tmp = norm.you;
+          norm.you = norm[focusedId];
+          norm[focusedId] = tmp;
+          var person = CONSTELLATION.find(function (c) { return c.id === focusedId; });
+          if (person) {
+            mapStatusPill.innerHTML = '<b>' + person.who + ' · ' + person.song + '</b> · 6 linked';
+          }
+        }
+
+        /* Convert normalized coordinates into exact pixel centers shared by sleeves AND SVG threads */
+        currentPx = {};
+        CONSTELLATION.forEach(function (item) {
+          var n = norm[item.id] || [0, 0, 0];
+          var px = cx + n[0] * W;
+          var py = cy + n[1] * H;
+          var deg = n[2];
+          var isPrimaryFocus =
+            (activeMapMode === 'ripple' && item.id === focusedId) ||
+            (activeMapMode === 'finder' && item.id === 'you') ||
+            (activeMapMode === 'twin' && (item.id === 'you' || item.id === 'sora'));
+          var baseSize = isPrimaryFocus ? 88 : (item.id === 'you' ? 68 : item.size);
+          var sz = Math.round(baseSize * sizeScale);
+          currentPx[item.id] = { x: px, y: py, sz: sz };
+
+          var el = sleeveEls[item.id];
+          /* In Live Twin mode, @sora spins the exact same record ("For Lovers") alongside You */
+          if (item.id === 'sora') {
+            var sImg = el.querySelector('img');
+            var sSong = el.querySelector('.c-tag-song');
+            var twinOn = activeMapMode === 'twin';
+            if (sImg) sImg.src = twinOn ? ART.lamp : item.art;
+            if (sSong) sSong.textContent = ' · ' + (twinOn ? 'For Lovers' : item.song);
+          }
+          el.style.width = sz + 'px';
+          el.style.height = sz + 'px';
+          el.style.transform =
+            'translate3d(' + (px - sz / 2).toFixed(1) + 'px, ' + (py - sz / 2).toFixed(1) + 'px, 0) rotate(' + deg + 'deg)';
+
+          el.classList.remove('is-center', 'is-linked', 'is-dim');
+          if (activeMapMode === 'ripple') {
+            if (item.id === focusedId) el.classList.add('is-center');
+            else if (isPulled) el.classList.add('is-linked');
+          } else if (activeMapMode === 'finder') {
+            if (item.id === 'you') el.classList.add('is-center');
+            else el.classList.add('is-linked');
+          } else if (activeMapMode === 'zine') {
+            if (['mina', 'you', 'ken', 'hana'].indexOf(item.id) !== -1) el.classList.add('is-linked');
+            else el.classList.add('is-dim');
+            if (item.id === 'you') el.classList.add('is-center');
+          } else if (activeMapMode === 'twin') {
+            if (item.id === 'you' || item.id === 'sora') el.classList.add('is-center');
+            else el.classList.add('is-dim');
+          }
+        });
+
+        /* Position subtle radial ambient aura strictly behind the focal sleeve */
+        var focal = activeMapMode === 'twin'
+          ? { x: cx, y: cy - H * 0.03 }
+          : (currentPx[focusedId] || { x: cx, y: cy });
+        focusAuraCircle.setAttribute('cx', focal.x.toFixed(1));
+        focusAuraCircle.setAttribute('cy', focal.y.toFixed(1));
+        focusAuraCircle.setAttribute('r', Math.round(Math.min(W, H) * 0.34));
+
+        /* Draw pixel-exact curved bezier silk threads */
+        silkEdgesG.innerHTML = '';
+        currentPaths = [];
+
+        if (activeMapMode === 'twin') {
+          var ta = currentPx.you;
+          var tb = currentPx.sora;
+          var mx = (ta.x + tb.x) / 2;
+          var arcH = Math.round(H * 0.13);
+          [
+            { dy: -arcH, isPrimary: true, rev: false },
+            { dy: arcH,  isPrimary: false, rev: true }
+          ].forEach(function (arc, idx) {
+            var p = document.createElementNS(SVG_NS, 'path');
+            p.setAttribute('d', 'M' + ta.x.toFixed(1) + ' ' + ta.y.toFixed(1) + ' Q' + mx.toFixed(1) + ' ' + (ta.y + arc.dy).toFixed(1) + ' ' + tb.x.toFixed(1) + ' ' + tb.y.toFixed(1));
+            p.setAttribute('class', 'silk-edge' + (arc.isPrimary ? ' is-primary' : ''));
+            silkEdgesG.appendChild(p);
+            currentPaths.push({ el: p, isPrimary: arc.isPrimary, rev: arc.rev });
+            sendSilkGlint(p, !arc.isPrimary, 90 + idx * 240, arc.rev);
+          });
+          return;
+        }
+
+        var pairs = activeMapMode === 'zine'
+          ? [['mina', 'you'], ['you', 'ken'], ['ken', 'hana']]
+          : SILK_PAIRS;
+
+        pairs.forEach(function (pair, idx) {
+          var a = currentPx[pair[0]];
+          var b = currentPx[pair[1]];
+          if (!a || !b) return;
+          var mx = (a.x + b.x) / 2;
+          var bend = (idx % 2 === 0 ? -1 : 1) * Math.round(H * 0.045);
+          var my = (a.y + b.y) / 2 + bend;
+          var path = document.createElementNS(SVG_NS, 'path');
+          path.setAttribute('d', 'M' + a.x.toFixed(1) + ' ' + a.y.toFixed(1) + ' Q' + mx.toFixed(1) + ' ' + my.toFixed(1) + ' ' + b.x.toFixed(1) + ' ' + b.y.toFixed(1));
+          var isPrimary = (pair[0] === focusedId || pair[1] === focusedId || activeMapMode === 'zine');
+          var cls = 'silk-edge' + (isPrimary ? ' is-primary' : '') + (activeMapMode === 'ripple' && !isPulled ? ' is-dim' : '');
+          path.setAttribute('class', cls);
+          silkEdgesG.appendChild(path);
+
+          if (isPrimary) currentPaths.push({ el: path, isPrimary: true, rev: false });
+          if (isPulled || activeMapMode !== 'ripple') {
+            sendSilkGlint(path, idx % 2 === 1, 90 + idx * 125, false);
+          }
+        });
+      }
+
+      /* Calm ambient pulse every 2.8s so the constellation feels quietly alive */
+      function startAmbientShimmer() {
+        clearInterval(ambientTimer);
+        if (prefersReduced) return;
+        ambientTimer = setInterval(function () {
+          if (document.hidden || !currentPaths.length) return;
+          if (activeMapMode === 'ripple' && !isPulled) return;
+          var pick = currentPaths[Math.floor(Math.random() * currentPaths.length)];
+          sendSilkGlint(pick.el, !pick.isPrimary, 0, pick.rev);
+        }, 2600);
+      }
+
+      function renderMapMode(mode) {
+        activeMapMode = mode;
+        focusedId = 'you';
+        isPulled = true;
+        var cfg = MODES[mode];
+        stageHeading.textContent = cfg.heading;
+        stageDesc.textContent = cfg.desc;
+        mapStatusPill.innerHTML = cfg.pill;
+        mapReplayBtn.textContent = cfg.btn;
+
+        featureTabs.forEach(function (t) {
+          t.setAttribute('aria-selected', t.getAttribute('data-feature') === mode ? 'true' : 'false');
+        });
+
+        applyConstellation();
+      }
+
+      featureTabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          renderMapMode(tab.getAttribute('data-feature'));
+        });
+      });
+
+      mapReplayBtn.addEventListener('click', function () {
+        if (activeMapMode === 'ripple') {
+          isPulled = !isPulled;
+          mapStatusPill.innerHTML = isPulled
+            ? '<b>7 linked</b> · tap any sleeve to pull focus'
+            : '<b>Drifting apart</b> · tap Toggle pull';
+          applyConstellation();
+        } else {
+          renderMapMode(activeMapMode);
+        }
+      });
+
+      if (typeof ResizeObserver !== 'undefined') {
+        var ro = new ResizeObserver(function () { applyConstellation(); });
+        ro.observe(constellationShell);
+      } else {
+        window.addEventListener('resize', applyConstellation);
+      }
+
+      buildConstellation();
+      renderMapMode('ripple');
+      startAmbientShimmer();
+
+      /* ------------------------------------------------------------------
+         7. ONE-TAP EMAIL COPY (ACT VI)
+         ------------------------------------------------------------------ */
+      var copyBtn = document.getElementById('copyEmail');
+      var copyTimer = null;
+      copyBtn.addEventListener('click', function () {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText('team@usejeli.com').catch(function () {});
+        }
+        copyBtn.textContent = 'Copied';
+        copyBtn.classList.add('is-copied');
+        clearTimeout(copyTimer);
+        copyTimer = setTimeout(function () {
+          copyBtn.textContent = 'Copy';
+          copyBtn.classList.remove('is-copied');
+        }, 1800);
+      });
+
+      /* Init */
+      renderStealList();
+      renderLiveShelf();
+      renderPicks(false);
+    })();
+  </script>
+</body>
+</html>
